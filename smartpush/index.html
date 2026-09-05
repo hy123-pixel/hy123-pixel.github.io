@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SmartPush 是一款 iOS 苹果推送测试程序，支持导入证书、自定义 Device Token、配置 Payload、选择推送环境等功能。">
+  <title>SmartPush - iOS 推送测试工具 · 知识库 · TechNotes</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/branding/technotes-favicon.svg"><link rel="icon" type="image/png" sizes="64x64" href="/assets/branding/technotes-favicon-64.png"><link rel="apple-touch-icon" href="/assets/branding/technotes-apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5660839943345122" crossorigin="anonymous"></script>
+</head>
+<body class="element-theme">
+  <header class="el-header site-header"><div class="site-header-inner"><a class="brand" href="/"><img class="brand-logo" src="/assets/branding/technotes-logo-icon.png" alt="TechNotes"><span class="brand-copy"><span class="brand-name">TechNotes</span><span class="brand-subtitle">Knowledge Base</span></span></a><nav class="el-menu site-menu" aria-label="主导航"><a href="/">首页</a><a class="is-active" href="/archives/">文章</a><a href="/tags/">标签</a><a href="/tools/">工具</a><a href="/software/">资源推荐</a><a href="/libs/">开发库指南</a><a href="/about/">关于</a></nav><a class="el-button el-button--text header-rss" href="/atom.xml">RSS</a></div></header>
+  <nav class="breadcrumb" aria-label="面包屑"><ol><li><a href="/">首页</a></li><li><a href="/archives/#知识库">知识库</a></li><li class="current" aria-current="page">SmartPush - iOS 推送测试工具</li></ol></nav>
+  <main class="el-main article-shell">
+    <article class="el-card article-card">
+      <div class="article-cover"><img class="cover-img" src="/assets/covers/cover-notes-knowledge.svg" alt="SmartPush - iOS 推送测试工具 封面"></div>
+      <div class="post-topline"><span class="el-tag el-tag--primary">知识库</span><time>2026-02-27 · 约 2 分钟</time></div>
+      <h1>SmartPush - iOS 推送测试工具</h1>
+      <p class="article-lead">SmartPush 是一款 iOS 苹果推送测试程序，支持导入证书、自定义 Device Token、配置 Payload、选择推送环境等功能。</p>
+      <hr>
+<h2>简介</h2>
+<p><strong>SmartPush</strong> 是一款 iOS 苹果推送测试程序，是 Mac OS 下的 apns 工具 APP。</p>
+<h2>工具信息</h2>
+<ul>
+<li><strong>GitHub 地址</strong>：<a href="https://github.com/shaojiankui/SmartPush" target="_blank" rel="noopener noreferrer">https://github.com/shaojiankui/SmartPush</a></li>
+<li><strong>作者</strong>：一只搬运工的自我修养</li>
+<li><strong>IP 属地</strong>：新疆</li>
+<li><strong>更新时间</strong>：2019.05.06</li>
+</ul>
+<h2>基于项目</h2>
+<p>SmartPush 基于 <strong>PushMeBaby</strong> 修改，感谢原项目作者 <a href="https://github.com/stefanhafeneger/PushMeBaby" target="_blank" rel="noopener noreferrer">stefanhafeneger</a>。</p>
+<h2>功能特性</h2>
+<ul>
+<li>支持拖拽导入 <code>.cer</code> 证书</li>
+<li>支持选择推送证书</li>
+<li>支持自定义 Device Token</li>
+<li>支持自定义 Payload</li>
+<li>支持选择推送环境（开发/生产）</li>
+<li>实时连接推送服务器</li>
+<li>发送推送消息</li>
+</ul>
+<h2>使用方法</h2>
+<h3>1. 导入证书</h3>
+<p>从任意位置拖拽 <code>.cer</code> 证书文件到选择控件上，或者从列表控件中选择已有的推送证书，也可以浏览任意位置的推送证书。</p>
+<h3>2. 填写 Device Token</h3>
+<p>填写对应的 device token（注意：不同环境下的 device token 不同）。</p>
+<h3>3. 配置 Payload</h3>
+<p>填写或选择 Payload 数据（JSON 格式的推送消息内容）。</p>
+<h3>4. 选择推送环境</h3>
+<p>选择即将推送的环境：</p>
+<ul>
+<li>开发环境 (Sandbox)</li>
+<li>生产环境 (Production)</li>
+</ul>
+<h3>5. 连接服务器</h3>
+<p>点击连接按钮，连接推送服务器。</p>
+<h3>6. 发送推送</h3>
+<p>点击发送按钮，发送推送消息。</p>
+<h3>7. 接收推送</h3>
+<p>手机端收到推送消息。</p>
+<h2>注意事项</h2>
+<ul>
+<li>确保 .cer 证书有效且未过期</li>
+<li>开发环境和生产环境的 Device Token 不同</li>
+<li>生产环境推送需要正确的证书配置</li>
+<li>Payload 格式必须为有效的 JSON</li>
+</ul>
+<h2>相关资源</h2>
+<ul>
+<li>证书配置教程：Apple Developer 官方文档</li>
+<li>APNs 官方文档：Apple Push Notification service</li>
+</ul>
+
+      <hr>
+      <div class="related-readings"><h2>知识库导航</h2><p><a href="/archives/#知识库">返回知识库文章列表</a> · <a href="/tags/">浏览全部标签</a></p></div>
+    </article>
+  </main>
+  <footer class="site-footer-new"><div class="footer-metrics"><span>访问 <strong data-metric-total>—</strong></span><span>运行 <strong data-metric-days>—</strong> 天</span></div><span><a href="/privacy/">隐私政策</a> · <a href="/contact/">联系</a></span><span>© 2026 TechNotes</span><span>Built with HTML &amp; CSS · No external runtime</span></footer>
+  <script src="/scripts/metrics.js"></script>
+</body>
+</html>

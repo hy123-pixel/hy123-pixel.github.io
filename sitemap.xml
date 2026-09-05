@@ -2,8 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://bytewize.cc/</loc></url>
   <url><loc>https://bytewize.cc/about/</loc></url>
-  <url><loc>https://bytewize.cc/contact/</loc></url>
-  <url><loc>https://bytewize.cc/privacy/</loc></url>
   <url><loc>https://bytewize.cc/ai-agent/</loc></url>
   <url><loc>https://bytewize.cc/ai-coding/</loc></url>
   <url><loc>https://bytewize.cc/ai-eval/</loc></url>
@@ -20,5 +18,79 @@
   <url><loc>https://bytewize.cc/ai-skill/</loc></url>
   <url><loc>https://bytewize.cc/ai-start/</loc></url>
   <url><loc>https://bytewize.cc/ai-tools/</loc></url>
+  <url><loc>https://bytewize.cc/contact/</loc></url>
+  <url><loc>https://bytewize.cc/docker-best-practices/</loc></url>
+  <url><loc>https://bytewize.cc/frontend-performance/</loc></url>
+  <url><loc>https://bytewize.cc/gcdwebserver/</loc></url>
+  <url><loc>https://bytewize.cc/ios-developer-mode/</loc></url>
+  <url><loc>https://bytewize.cc/lsunusedresources/</loc></url>
+  <url><loc>https://bytewize.cc/mac-install-docker/</loc></url>
+  <url><loc>https://bytewize.cc/mrnEjUvxE/</loc></url>
+  <url><loc>https://bytewize.cc/mybatis-plus/</loc></url>
+  <url><loc>https://bytewize.cc/nginx-guide/</loc></url>
+  <url><loc>https://bytewize.cc/privacy/</loc></url>
+  <url><loc>https://bytewize.cc/python-numpy/</loc></url>
+  <url><loc>https://bytewize.cc/restful-api/</loc></url>
+  <url><loc>https://bytewize.cc/smartpush/</loc></url>
+  <url><loc>https://bytewize.cc/spring-boot-3/</loc></url>
+  <url><loc>https://bytewize.cc/swift-libraries/</loc></url>
+  <url><loc>https://bytewize.cc/typescript-advanced-types/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/auth/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/client/mobile/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/client/web/add-categories/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/client/web/all-categories/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/client/web/all-user/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/client/web/beautiful-page/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/client/web/cache/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/client/web/cookie&amp;session/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/client/web/create-acronym/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/client/web/delete-acronym/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/client/web/edit-acronym/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/client/web/google-authentication/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/client/web/leaf/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/client/web/middleware/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/client/web/migration/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/client/web/serve-file/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/client/web/user-page/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/client/web/validation/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/controllers/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/deploy/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/fluent/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/leaf/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/routing/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/accept-data/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/add-routes/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/api-template/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/async/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/authentication/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/basic-authentication/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/configure-database/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/controller/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/CRUD/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/database-seeding/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/deploy-private/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/deploy-vapor-cloud/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/dev-env/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/error-fix/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/Fluent-Persisting-models/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/fluent-query/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/http-basic/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/other-testcases/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/parent-children-relation/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/project-structure/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/rest-api/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/return-json/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/sibiling-relation/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/swift-nio/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/switch-database-postgreSQL/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/test-on-linux/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/testing-refine/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/testing/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/token-authentication/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/update-testcases-for-authentication/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/server/vapor-can-do/</loc></url>
+  <url><loc>https://bytewize.cc/vapor/setup/</loc></url>
+  <url><loc>https://bytewize.cc/vite/</loc></url>
+  <url><loc>https://bytewize.cc/vue3-composition-api/</loc></url>
   <url><loc>https://bytewize.cc/xhs-debug-tool/</loc></url>
 </urlset>

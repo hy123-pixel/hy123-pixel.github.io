@@ -1,0 +1,1353 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="整理了 iOS/Swift 开发中常用和优秀的第三方库，涵盖网络、数据库、UI、动画、测试等多个领域，包含80+个库的详细介绍">
+  <title>Swift 优秀的第三方库整理 · 知识库 · TechNotes</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/branding/technotes-favicon.svg"><link rel="icon" type="image/png" sizes="64x64" href="/assets/branding/technotes-favicon-64.png"><link rel="apple-touch-icon" href="/assets/branding/technotes-apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5660839943345122" crossorigin="anonymous"></script>
+</head>
+<body class="element-theme">
+  <header class="el-header site-header"><div class="site-header-inner"><a class="brand" href="/"><img class="brand-logo" src="/assets/branding/technotes-logo-icon.png" alt="TechNotes"><span class="brand-copy"><span class="brand-name">TechNotes</span><span class="brand-subtitle">Knowledge Base</span></span></a><nav class="el-menu site-menu" aria-label="主导航"><a href="/">首页</a><a class="is-active" href="/archives/">文章</a><a href="/tags/">标签</a><a href="/tools/">工具</a><a href="/software/">资源推荐</a><a href="/libs/">开发库指南</a><a href="/about/">关于</a></nav><a class="el-button el-button--text header-rss" href="/atom.xml">RSS</a></div></header>
+  <nav class="breadcrumb" aria-label="面包屑"><ol><li><a href="/">首页</a></li><li><a href="/archives/#知识库">知识库</a></li><li class="current" aria-current="page">Swift 优秀的第三方库整理</li></ol></nav>
+  <main class="el-main article-shell">
+    <article class="el-card article-card">
+      <div class="article-cover"><img class="cover-img" src="/assets/covers/cover-notes-knowledge.svg" alt="Swift 优秀的第三方库整理 封面"></div>
+      <div class="post-topline"><span class="el-tag el-tag--primary">知识库</span><time>2026-08-31 更新 · 约 41 分钟</time></div>
+      <h1>Swift 优秀的第三方库整理</h1>
+      <p class="article-lead">整理了 iOS/Swift 开发中常用和优秀的第三方库，涵盖网络、数据库、UI、动画、测试等多个领域，包含80+个库的详细介绍</p>
+      <hr>
+<p>本文档整理了 iOS/Swift 开发中常用和优秀的第三方库，涵盖网络、数据库、UI、动画、测试等多个领域。</p>
+<hr>
+<h2>目录</h2>
+<ul>
+<li><a href="#%E7%BD%91%E7%BB%9C%E7%9B%B8%E5%85%B3">网络相关</a></li>
+<li><a href="#%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E5%AD%98%E5%82%A8">数据库与存储</a></li>
+<li><a href="#ui-%E7%BB%84%E4%BB%B6">UI 组件</a></li>
+<li><a href="#%E5%8A%A8%E7%94%BB%E4%B8%8E%E8%BF%87%E6%B8%A1">动画与过渡</a></li>
+<li><a href="#%E5%9B%BE%E7%89%87%E5%A4%84%E7%90%86">图片处理</a></li>
+<li><a href="#%E6%B5%8B%E8%AF%95%E6%A1%86%E6%9E%B6">测试框架</a></li>
+<li><a href="#%E5%B7%A5%E5%85%B7%E7%B1%BB%E5%BA%93">工具类库</a></li>
+<li><a href="#%E5%85%B6%E4%BB%96">其他</a></li>
+<li><a href="#%E4%B8%8B%E6%8B%89%E5%88%B7%E6%96%B0%E5%BA%93">下拉刷新库</a></li>
+<li><a href="#%E6%96%B0%E5%A2%9E%E6%8E%A8%E8%8D%90">新增推荐</a></li>
+</ul>
+<hr>
+<h2>网络相关</h2>
+<h3>1. Alamofire</h3>
+<ul>
+<li><strong>作者</strong>: Alamofire Software Foundation</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/Alamofire/Alamofire" target="_blank" rel="noopener noreferrer">Alamofire/Alamofire</a></li>
+<li><strong>用途</strong>: Swift HTTP 网络库</li>
+<li><strong>特点</strong>:
+<ul>
+<li>优雅的链式 API 设计</li>
+<li>支持 GET、POST、PUT、DELETE 等 HTTP 方法</li>
+<li>内置 JSON、参数、文件上传下载支持</li>
+<li>支持请求/响应验证</li>
+<li>多功能且易于扩展</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2024年（持续活跃维护）</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;Alamofire&#x27;</span>, <span class="hljs-string">&#x27;~&gt; 5.9&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>2. Moya</h3>
+<ul>
+<li><strong>作者</strong>: Ash Furrow</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/Moya/Moya" target="_blank" rel="noopener noreferrer">Moya/Moya</a></li>
+<li><strong>用途</strong>: 网络抽象层</li>
+<li><strong>特点</strong>:
+<ul>
+<li>基于 Alamofire 构建</li>
+<li>提供类型安全的网络层</li>
+<li>支持单元测试和 Mock</li>
+<li>清晰的 API 设计</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2024年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;Moya&#x27;</span>, <span class="hljs-string">&#x27;~&gt; 15.0&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>3. SwiftyJSON</h3>
+<ul>
+<li><strong>作者</strong>: SwiftyJSON contributors</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/SwiftyJSON/SwiftyJSON" target="_blank" rel="noopener noreferrer">SwiftyJSON/SwiftyJSON</a></li>
+<li><strong>用途</strong>: JSON 解析</li>
+<li><strong>特点</strong>:
+<ul>
+<li>自动处理可选值拆包</li>
+<li>简洁的下标访问方式</li>
+<li>支持链式操作</li>
+</ul>
+</li>
+<li><strong>代码示例</strong>:<pre><code class="language-swift"><span class="hljs-comment">// 传统方式</span>
+<span class="hljs-keyword">if</span> <span class="hljs-keyword">let</span> statusesArray <span class="hljs-operator">=</span> <span class="hljs-keyword">try?</span> <span class="hljs-type">JSONSerialization</span>.jsonObject(with: data, options: .allowFragments) <span class="hljs-keyword">as?</span> [[<span class="hljs-type">String</span>: <span class="hljs-keyword">Any</span>]],
+    <span class="hljs-keyword">let</span> user <span class="hljs-operator">=</span> statusesArray[<span class="hljs-number">0</span>][<span class="hljs-string">&quot;user&quot;</span>] <span class="hljs-keyword">as?</span> [<span class="hljs-type">String</span>: <span class="hljs-keyword">Any</span>],
+    <span class="hljs-keyword">let</span> username <span class="hljs-operator">=</span> user[<span class="hljs-string">&quot;name&quot;</span>] <span class="hljs-keyword">as?</span> <span class="hljs-type">String</span> {
+    <span class="hljs-comment">// Finally we got username</span>
+}
+
+<span class="hljs-comment">// SwiftyJSON 方式</span>
+<span class="hljs-keyword">let</span> json <span class="hljs-operator">=</span> <span class="hljs-type">JSON</span>(data: dataFromNetworking)
+<span class="hljs-keyword">if</span> <span class="hljs-keyword">let</span> userName <span class="hljs-operator">=</span> json[<span class="hljs-number">0</span>][<span class="hljs-string">&quot;user&quot;</span>][<span class="hljs-string">&quot;name&quot;</span>].string {
+  <span class="hljs-comment">// Now you got your value</span>
+}
+</code></pre>
+</li>
+<li><strong>最后更新</strong>: 2024年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;SwiftyJSON&#x27;</span>, <span class="hljs-string">&#x27;~&gt; 5.0&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>4. ReactiveCocoa</h3>
+<ul>
+<li><strong>作者</strong>: ReactiveCocoa</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/ReactiveCocoa/ReactiveCocoa" target="_blank" rel="noopener noreferrer">ReactiveCocoa/ReactiveCocoa</a></li>
+<li><strong>用途</strong>: FRP (函数式响应式编程) 框架</li>
+<li><strong>特点</strong>:
+<ul>
+<li>声明式编程范式</li>
+<li>强大的流处理能力</li>
+<li>支持 Swift 和 Objective-C</li>
+<li>可组合、可测试</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2023年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;ReactiveCocoa&#x27;</span>, <span class="hljs-string">&#x27;~&gt; 15.0&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<hr>
+<h2>数据库与存储</h2>
+<h3>1. MagicalRecord</h3>
+<ul>
+<li><strong>作者</strong>: Tony Arnold</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/magicalpanda/MagicalRecord" target="_blank" rel="noopener noreferrer">magicalpanda/MagicalRecord</a></li>
+<li><strong>用途</strong>: Core Data 帮手（Active Record 模式）</li>
+<li><strong>特点</strong>:
+<ul>
+<li>简化 Core Data 操作</li>
+<li>Active Record 风格的 API</li>
+<li>简化数据上下文管理</li>
+<li>减少样板代码</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2023年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;MagicalRecord&#x27;</span>, <span class="hljs-string">&#x27;~&gt; 2.3&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>2. Realm</h3>
+<ul>
+<li><strong>作者</strong>: Realm</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/realm/realm-swift" target="_blank" rel="noopener noreferrer">realm/realm-swift</a></li>
+<li><strong>用途</strong>: 移动端数据库</li>
+<li><strong>特点</strong>:
+<ul>
+<li>直接运行在设备内部</li>
+<li>比 Core Data 和 SQLite 更快</li>
+<li>简洁直观的 API</li>
+<li>支持数据同步</li>
+<li>跨平台（iOS、Android、macOS）</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2024年（持续活跃）</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;RealmSwift&#x27;</span>, <span class="hljs-string">&#x27;~&gt; 10.42&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>3. Valet</h3>
+<ul>
+<li><strong>作者</strong>: Square</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/square/Valet" target="_blank" rel="noopener noreferrer">square/Valet</a></li>
+<li><strong>用途</strong>: 钥匙串管理</li>
+<li><strong>特点</strong>:
+<ul>
+<li>安全地在 iOS/macOS 钥匙串存储数据</li>
+<li>支持 Touch ID/Face ID</li>
+<li>支持跨应用数据分享</li>
+<li>支持 iCloud 同步</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2023年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;Valet&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>4. KeychainAccess</h3>
+<ul>
+<li><strong>作者</strong>: kishikawakatsumi</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/kishikawakatsumi/KeychainAccess" target="_blank" rel="noopener noreferrer">kishikawakatsumi/KeychainAccess</a></li>
+<li><strong>用途</strong>: 钥匙串管理</li>
+<li><strong>特点</strong>:
+<ul>
+<li>简洁的钥匙串 API</li>
+<li>支持 Touch ID/Face ID</li>
+<li>支持数据同步</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2023年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;KeychainAccess&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>5. SwiftyUserDefaults</h3>
+<ul>
+<li><strong>作者</strong>: Radek Pietruszewski</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/radex/SwiftyUserDefaults" target="_blank" rel="noopener noreferrer">radex/SwiftyUserDefaults</a></li>
+<li><strong>用途</strong>: UserDefaults 现代化封装</li>
+<li><strong>特点</strong>:
+<ul>
+<li>类型安全的 UserDefaults 访问</li>
+<li>静态类型检查</li>
+<li>简洁的 API 设计</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2023年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;SwiftyUserDefaults&#x27;</span>, <span class="hljs-string">&#x27;~&gt; 5.0&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<hr>
+<h2>UI 组件</h2>
+<p><img src="/assets/articles/notes/swift-libraries/image01.jpg" alt="Swift Libraries"></p>
+<h3>1. IGListKit</h3>
+<ul>
+<li><strong>作者</strong>: Instagram Engineering</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/Instagram/IGListKit" target="_blank" rel="noopener noreferrer">Instagram/IGListKit</a></li>
+<li><strong>用途</strong>: 数据驱动的 UICollectionView 框架</li>
+<li><strong>特点</strong>:
+<ul>
+<li>构建快速和可扩展的列表</li>
+<li>减少大量视图控制器的使用</li>
+<li>自动 diff 算法</li>
+<li>支持复杂列表布局</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2023年（最新版 5.x）</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;IGListKit&#x27;</span>, <span class="hljs-string">&#x27;~&gt; 5.0&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>2. DZNEmptyDataSet</h3>
+<ul>
+<li><strong>作者</strong>: dzenbot</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/dzenbot/DZNEmptyDataSet" target="_blank" rel="noopener noreferrer">dzenbot/DZNEmptyDataSet</a></li>
+<li><strong>用途</strong>: 空状态视图（空 table view 解决方案）</li>
+<li><strong>特点</strong>:
+<ul>
+<li>UITableView/UICollectionView 空数据集默认实现</li>
+<li>高度可自定义</li>
+<li>支持图片、标题、描述</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2021年（已相对稳定）</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;DZNEmptyDataSet&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>3. Chameleon</h3>
+<ul>
+<li><strong>作者</strong>: Vicc Alexander</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/ViccAlexander/Chameleon" target="_blank" rel="noopener noreferrer">ViccAlexander/Chameleon</a></li>
+<li><strong>用途</strong>: 颜色框架</li>
+<li><strong>特点</strong>:
+<ul>
+<li>扁平化 UI 颜色支持</li>
+<li>丰富的预定义颜色</li>
+<li>支持颜色渐变和对比度计算</li>
+<li>纯 Swift 实现</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2021年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;ChameleonFramework/Swift&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>4. PermissionScope</h3>
+<ul>
+<li><strong>作者</strong>: Nick O’Neill</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/nickoneill/PermissionScope" target="_blank" rel="noopener noreferrer">nickoneill/PermissionScope</a></li>
+<li><strong>用途</strong>: 系统权限请求</li>
+<li><strong>特点</strong>:
+<ul>
+<li>巧妙的权限请求 UI</li>
+<li>统一的权限 API</li>
+<li>支持多种系统权限</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2021年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;PermissionScope&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>5. SnapKit</h3>
+<ul>
+<li><strong>作者</strong>: SnapKit Team</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/SnapKit/SnapKit" target="_blank" rel="noopener noreferrer">SnapKit/SnapKit</a></li>
+<li><strong>用途</strong>: Auto Layout 代码封装</li>
+<li><strong>特点</strong>:
+<ul>
+<li>声明式的约束 API</li>
+<li>类型安全</li>
+<li>链式调用</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2023年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;SnapKit&#x27;</span>, <span class="hljs-string">&#x27;~&gt; 5.6&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>6. Cartography</h3>
+<ul>
+<li><strong>作者</strong>: Robert Böhnke</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/robb/Cartography" target="_blank" rel="noopener noreferrer">robb/Cartography</a></li>
+<li><strong>用途</strong>: Auto Layout DSL</li>
+<li><strong>特点</strong>:
+<ul>
+<li>用代码解决麻烦的 Auto Layout</li>
+<li>声明式约束语法</li>
+<li>类型安全</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2023年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;Cartography&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>7. TextFieldEffects</h3>
+<ul>
+<li><strong>作者</strong>: Raul Riera</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/raulriera/TextFieldEffects" target="_blank" rel="noopener noreferrer">raulriera/TextFieldEffects</a></li>
+<li><strong>用途</strong>: 自定义 TextField</li>
+<li><strong>特点</strong>:
+<ul>
+<li>多种炫酷的输入框效果</li>
+<li>支持 IBDesignable</li>
+<li>易于在 Storyboard 中使用</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2021年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby"><span class="hljs-comment"># 支持 Carthage 或手动集成</span>
+github <span class="hljs-string">&quot;raulriera/TextFieldEffects&quot;</span>
+</code></pre>
+</li>
+</ul>
+<h3>8. MGSwipeTableCell</h3>
+<ul>
+<li><strong>作者</strong>: MortimerGoro</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/MortimerGoro/MGSwipeTableCell" target="_blank" rel="noopener noreferrer">MortimerGoro/MGSwipeTableCell</a></li>
+<li><strong>用途</strong>: 可滑动的 UITableViewCell</li>
+<li><strong>特点</strong>:
+<ul>
+<li>轻松添加滑动按钮</li>
+<li>支持多种滑动动画</li>
+<li>高度可自定义</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2022年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;MGSwipeTableCell&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>9. SVProgressHUD</h3>
+<ul>
+<li><strong>作者</strong>: Sam Vermette</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/SVProgressHUD/SVProgressHUD" target="_blank" rel="noopener noreferrer">SVProgressHUD/SVProgressHUD</a></li>
+<li><strong>用途</strong>: 加载指示器</li>
+<li><strong>特点</strong>:
+<ul>
+<li>简洁美观的 HUD</li>
+<li>支持多种状态提示</li>
+<li>高度可自定义</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2023年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;SVProgressHUD&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>10. MBProgressHUD</h3>
+<ul>
+<li><strong>作者</strong>: Matej Bukovinski</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/jdg/MBProgressHUD" target="_blank" rel="noopener noreferrer">jdg/MBProgressHUD</a></li>
+<li><strong>用途</strong>: 加载指示器</li>
+<li><strong>特点</strong>:
+<ul>
+<li>经典的 HUD 库</li>
+<li>支持 iOS 9+</li>
+<li>丰富的自定义选项</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2023年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;MBProgressHUD&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>11. PDTSimpleCalendar</h3>
+<ul>
+<li><strong>作者</strong>: Jean-Pierre Moulinneuf</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/JPMoulinneuf/PDTSimpleCalendar" target="_blank" rel="noopener noreferrer">JPMoulinneuf/PDTSimpleCalendar</a></li>
+<li><strong>用途</strong>: 日历组件</li>
+<li><strong>特点</strong>:
+<ul>
+<li>简单、好看且有效的日历组件</li>
+<li>丰富的自定义选项</li>
+<li>逻辑清晰且美观</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2020年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;PDTSimpleCalendar&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>12. PKRevealController</h3>
+<ul>
+<li><strong>作者</strong>: Philip Kluz</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/pkrevealcontroller/PKRevealController" target="_blank" rel="noopener noreferrer">pkrevealcontroller/PKRevealController</a></li>
+<li><strong>用途</strong>: 可滑动的侧边栏</li>
+<li><strong>特点</strong>:
+<ul>
+<li>支持左、右或双侧滑动</li>
+<li>手势识别优秀</li>
+<li>高度可自定义</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2020年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;PKRevealController&#x27;</span>, <span class="hljs-string">&#x27;~&gt; 2.0&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>13. SlackTextViewController</h3>
+<ul>
+<li><strong>作者</strong>: Slack</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/slackhq/SlackTextViewController" target="_blank" rel="noopener noreferrer">slackhq/SlackTextViewController</a></li>
+<li><strong>用途</strong>: 高度自定义的文本输入控件</li>
+<li><strong>特点</strong>:
+<ul>
+<li>自增长文本域</li>
+<li>支持手势识别、自动填充</li>
+<li>支持多媒体粘贴</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2022年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;SlackTextViewController&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>14. RETableViewManager</h3>
+<ul>
+<li><strong>作者</strong>: Roman Efimov</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/romaonthego/RETableViewManager" target="_blank" rel="noopener noreferrer">romaonthego/RETableViewManager</a></li>
+<li><strong>用途</strong>: 用代码动态创建 table view</li>
+<li><strong>特点</strong>:
+<ul>
+<li>预定义的 cell 类型</li>
+<li>支持布尔型、文本、日期等</li>
+<li>可创建自定义视图</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2021年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;RETableViewManager&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>15. FSCalendar</h3>
+<ul>
+<li><strong>作者</strong>: Wenchao Ding</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/WenchaoD/FSCalendar" target="_blank" rel="noopener noreferrer">WenchaoD/FSCalendar</a></li>
+<li><strong>用途</strong>: 日历组件</li>
+<li><strong>特点</strong>:
+<ul>
+<li>完全自定义</li>
+<li>支持 Objective-C 和 Swift</li>
+<li>丰富的自定义选项</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2023年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;FSCalendar&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>16. Charts (iOS-charts)</h3>
+<ul>
+<li><strong>作者</strong>: Daniel Cohen Gindi</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/danielgindi/Charts" target="_blank" rel="noopener noreferrer">danielgindi/Charts</a></li>
+<li><strong>用途</strong>: 图表库</li>
+<li><strong>特点</strong>:
+<ul>
+<li>支持线图、饼图、条形图等多种类型</li>
+<li>精美的动画效果</li>
+<li>跨平台（iOS、tvOS、macOS）</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2024年（活跃维护）</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;Charts&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>17. SwiftMessages</h3>
+<ul>
+<li><strong>作者</strong>: Timothy Moose</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/SwiftKickMobile/SwiftMessages" target="_blank" rel="noopener noreferrer">SwiftKickMobile/SwiftMessages</a></li>
+<li><strong>用途</strong>: 消息提示</li>
+<li><strong>特点</strong>:
+<ul>
+<li>灵活的消息提示框</li>
+<li>支持自定义视图</li>
+<li>支持多种动画</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2024年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;SwiftMessages&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<hr>
+<h2>动画与过渡</h2>
+<h3>1. Hero</h3>
+<ul>
+<li><strong>作者</strong>: Luke Zhao</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/lkzhao/Hero" target="_blank" rel="noopener noreferrer">lkzhao/Hero</a></li>
+<li><strong>用途</strong>: 视图控制器过渡动画</li>
+<li><strong>特点</strong>:
+<ul>
+<li>简洁的 API</li>
+<li>支持自定义过渡动画</li>
+<li>与 UIKit 无缝集成</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2021年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;Hero&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>2. Spring</h3>
+<ul>
+<li><strong>作者</strong>: MengTo</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/MengTo/Spring" target="_blank" rel="noopener noreferrer">MengTo/Spring</a></li>
+<li><strong>用途</strong>: 动画框架</li>
+<li><strong>特点</strong>:
+<ul>
+<li>可链式调用的动画</li>
+<li>丰富的预设动画</li>
+<li>支持实时预览</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2022年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;Spring&#x27;</span>, <span class="hljs-string">&#x27;~&gt; 1.0&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>3. LTMorphingLabel</h3>
+<ul>
+<li><strong>作者</strong>: lexrus</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/lexrus/LTMorphingLabel" target="_blank" rel="noopener noreferrer">lexrus/LTMorphingLabel</a></li>
+<li><strong>用途</strong>: 文字动画效果</li>
+<li><strong>特点</strong>:
+<ul>
+<li>多种文字变形动画</li>
+<li>易于集成</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2019年（已相对稳定）</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;LTMorphingLabel&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>4. RAMAnimatedTabBarController</h3>
+<ul>
+<li><strong>作者</strong>: Ramotion</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/Ramotion/animated-tab-bar" target="_blank" rel="noopener noreferrer">Ramotion/animated-tab-bar</a></li>
+<li><strong>用途</strong>: 灵动的标签栏动画</li>
+<li><strong>特点</strong>:
+<ul>
+<li>炫酷的动画效果</li>
+<li>易于集成</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2021年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;RAMAnimatedTabBarController&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>5. Lottie</h3>
+<ul>
+<li><strong>作者</strong>: Airbnb</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/airbnb/lottie-ios" target="_blank" rel="noopener noreferrer">airbnb/lottie-ios</a></li>
+<li><strong>用途</strong>: 动画库</li>
+<li><strong>特点</strong>:
+<ul>
+<li>解析 After Effects 动画</li>
+<li>矢量动画，性能优秀</li>
+<li>支持复杂动画效果</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2024年（持续活跃维护）</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;lottie-ios&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<hr>
+<h2>图片处理</h2>
+<h3>1. Kingfisher</h3>
+<ul>
+<li><strong>作者</strong>: 王巍 (onevcat)</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/onevcat/Kingfisher" target="_blank" rel="noopener noreferrer">onevcat/Kingfisher</a></li>
+<li><strong>用途</strong>: 图片下载和缓存</li>
+<li><strong>特点</strong>:
+<ul>
+<li>轻量级纯 Swift 实现</li>
+<li>异步下载和缓存</li>
+<li>支持图片处理</li>
+<li>Memory + Disk 双层缓存</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2024年（持续活跃维护）</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;Kingfisher&#x27;</span>, <span class="hljs-string">&#x27;~&gt; 7.10&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>2. GPUImage</h3>
+<ul>
+<li><strong>作者</strong>: Brad Larson</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/BradLarson/GPUImage" target="_blank" rel="noopener noreferrer">BradLarson/GPUImage</a></li>
+<li><strong>用途</strong>: GPU 加速的图像处理</li>
+<li><strong>特点</strong>:
+<ul>
+<li>支持摄像头效果</li>
+<li>图像和视频处理</li>
+<li>GPU 加速，速度快</li>
+<li>丰富的滤镜库</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2023年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;GPUImage&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>3. Hedwig</h3>
+<ul>
+<li><strong>作者</strong>: 王巍 (onevcat)</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/onevcat/Hedwig" target="_blank" rel="noopener noreferrer">onevcat/Hedwig</a></li>
+<li><strong>用途</strong>: 发送邮件</li>
+<li><strong>特点</strong>:
+<ul>
+<li>Swift 编写的邮件发送包</li>
+<li>提供高级 API 发送邮件到 SMTP 服务器</li>
+<li>跨平台支持</li>
+<li>适合 Swift 服务器端应用</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2023年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;Hedwig&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>4. Harbeth</h3>
+<ul>
+<li><strong>作者</strong>: yangKJ</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/yangKJ/Harbeth" target="_blank" rel="noopener noreferrer">yangKJ/Harbeth</a></li>
+<li><strong>用途</strong>: Metal 图片和视频处理</li>
+<li><strong>特点</strong>:
+<ul>
+<li>基于 Metal 的滤镜处理</li>
+<li>支持 GPU 加速</li>
+<li>现代化的图像处理方案</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2024年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;Harbeth&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>5. gpupixel</h3>
+<ul>
+<li><strong>作者</strong>: pixpark</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/pixpark/gpupixel" target="_blank" rel="noopener noreferrer">pixpark/gpupixel</a></li>
+<li><strong>用途</strong>: GPU 像素处理</li>
+<li><strong>特点</strong>:
+<ul>
+<li>跨平台的 GPU 图像处理</li>
+<li>支持多种滤镜效果</li>
+<li>高性能</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2024年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;gpupixel&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>6. Concorde</h3>
+<ul>
+<li><strong>作者</strong>: CocoaPods</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/CocoaPods/Concorde" target="_blank" rel="noopener noreferrer">CocoaPods/Concorde</a></li>
+<li><strong>用途</strong>: 渐进式 JPEG 加载</li>
+<li><strong>特点</strong>:
+<ul>
+<li>支持进度化的 JPEG 加载</li>
+<li>改善图片加载体验</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2019年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;Concorde&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>7. ImageViewer</h3>
+<ul>
+<li><strong>作者</strong>: Kristian Angyal</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/MailOnline/ImageViewer" target="_blank" rel="noopener noreferrer">MailOnline/ImageViewer</a></li>
+<li><strong>用途</strong>: 图片查看器</li>
+<li><strong>特点</strong>:
+<ul>
+<li>仿 Twitter 图片浏览器</li>
+<li>支持缩放和拖拽</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2021年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;ImageViewer&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<hr>
+<h2>测试框架</h2>
+<h3>1. Quick + Nimble</h3>
+<ul>
+<li><strong>GitHub</strong>: <a href="https://github.com/Quick/Quick" target="_blank" rel="noopener noreferrer">Quick/Quick</a> | <a href="https://github.com/Quick/Nimble" target="_blank" rel="noopener noreferrer">Quick/Nimble</a></li>
+<li><strong>用途</strong>: BDD 测试框架</li>
+<li><strong>特点</strong>:
+<ul>
+<li>Swift 和 Objective-C 的 BDD 风格测试</li>
+<li>Nimble 提供丰富的匹配器</li>
+<li>提高测试可读性</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2023年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;Quick&#x27;</span>
+pod <span class="hljs-string">&#x27;Nimble&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<hr>
+<h2>工具类库</h2>
+<h3>1. FileKit</h3>
+<ul>
+<li><strong>作者</strong>: Nikolai Vazquez</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/nvzqz/FileKit" target="_blank" rel="noopener noreferrer">nvzqz/FileKit</a></li>
+<li><strong>用途</strong>: 文件管理</li>
+<li><strong>特点</strong>:
+<ul>
+<li>简单和富有表现力的 API</li>
+<li>统一的文件操作接口</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2023年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;FileKit&#x27;</span>, <span class="hljs-string">&#x27;~&gt; 6.0&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>2. DeviceKit</h3>
+<ul>
+<li><strong>作者</strong>: Dennis Weissmann</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/dennisweissmann/DeviceKit" target="_blank" rel="noopener noreferrer">dennisweissmann/DeviceKit</a></li>
+<li><strong>用途</strong>: 设备信息</li>
+<li><strong>特点</strong>:
+<ul>
+<li>UIDevice 的值类型替换</li>
+<li>轻松获取设备信息</li>
+<li>电池电量获取</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2023年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;DeviceKit&#x27;</span>, <span class="hljs-string">&#x27;~&gt; 5.0&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>3. RandomKit</h3>
+<ul>
+<li><strong>作者</strong>: Nikolai Vazquez</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/nvzqz/RandomKit" target="_blank" rel="noopener noreferrer">nvzqz/RandomKit</a></li>
+<li><strong>用途</strong>: 随机数据生成</li>
+<li><strong>特点</strong>:
+<ul>
+<li>简单易用的随机数据生成</li>
+<li>支持多种类型</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2021年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;RandomKit&#x27;</span>, <span class="hljs-string">&#x27;~&gt; 3.0&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>4. ResponseDetective</h3>
+<ul>
+<li><strong>作者</strong>: netguru</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/netguru/ResponseDetective" target="_blank" rel="noopener noreferrer">netguru/ResponseDetective</a></li>
+<li><strong>用途</strong>: 网络调试</li>
+<li><strong>特点</strong>:
+<ul>
+<li>拦截 HTTP 请求和响应</li>
+<li>用于调试目的</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2020年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;ResponseDetective&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>5. Timepiece</h3>
+<ul>
+<li><strong>作者</strong>: AnyType</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/naoty/Timepiece" target="_blank" rel="noopener noreferrer">naoty/Timepiece</a></li>
+<li><strong>用途</strong>: Date 助手</li>
+<li><strong>特点</strong>:
+<ul>
+<li>直观的日期处理</li>
+<li>简洁的 API</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2022年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;Timepiece&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>6. CryptoSwift</h3>
+<ul>
+<li><strong>作者</strong>: Marcin Krzyzanowski</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/krzyzanowskim/CryptoSwift" target="_blank" rel="noopener noreferrer">krzyzanowskim/CryptoSwift</a></li>
+<li><strong>用途</strong>: 加密相关</li>
+<li><strong>特点</strong>:
+<ul>
+<li>标准、安全的加密算法</li>
+<li>纯 Swift 实现</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2024年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;CryptoSwift&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>7. GDPerformanceView</h3>
+<ul>
+<li><strong>作者</strong>: Daniil Gavrilov</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/dani-gavrilov/GDPerformanceView-Swift" target="_blank" rel="noopener noreferrer">dani-gavrilov/GDPerformanceView-Swift</a></li>
+<li><strong>用途</strong>: 性能监控</li>
+<li><strong>特点</strong>:
+<ul>
+<li>实时 FPS 监控</li>
+<li>CPU 使用情况监控</li>
+<li>在状态栏上方显示</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2021年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;GDPerformanceView-Swift&#x27;</span>, <span class="hljs-string">&#x27;~&gt; 2.1&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>8. SwiftyAttributes</h3>
+<ul>
+<li><strong>作者</strong>: Eddie Kaiger</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/eddiekaiger/SwiftyAttributes" target="_blank" rel="noopener noreferrer">eddiekaiger/SwiftyAttributes</a></li>
+<li><strong>用途</strong>: NSAttributedString 封装</li>
+<li><strong>特点</strong>:
+<ul>
+<li>简洁的 attributed string API</li>
+<li>类型安全的属性设置</li>
+<li>支持链式调用</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2023年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;SwiftyAttributes&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>9. Then</h3>
+<ul>
+<li><strong>作者</strong>: Suyeol Jeon</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/devxoul/Then" target="_blank" rel="noopener noreferrer">devxoul/Then</a></li>
+<li><strong>用途</strong>: 初始化语法糖</li>
+<li><strong>特点</strong>:
+<ul>
+<li>简化初始化代码</li>
+<li>支持闭包配置</li>
+<li>提高代码可读性</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2024年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;Then&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<hr>
+<h2>其他</h2>
+<h3>1. RxSwift</h3>
+<ul>
+<li><strong>作者</strong>: ReactiveX</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/ReactiveX/RxSwift" target="_blank" rel="noopener noreferrer">ReactiveX/RxSwift</a></li>
+<li><strong>用途</strong>: Reactive 编程框架</li>
+<li><strong>特点</strong>:
+<ul>
+<li>响应式编程范式</li>
+<li>强大的异步操作处理</li>
+<li>可组合、可测试</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2024年（持续活跃维护）</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;RxSwift&#x27;</span>, <span class="hljs-string">&#x27;~&gt; 6.0&#x27;</span>
+pod <span class="hljs-string">&#x27;RxCocoa&#x27;</span>, <span class="hljs-string">&#x27;~&gt; 6.0&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>2. Firebase Analytics</h3>
+<ul>
+<li><strong>作者</strong>: Google</li>
+<li><strong>官方文档</strong>: <a href="https://firebase.google.com/docs/analytics" target="_blank" rel="noopener noreferrer">Firebase Analytics</a></li>
+<li><strong>用途</strong>: 分析工具</li>
+<li><strong>特点</strong>:
+<ul>
+<li>免费的 App 监测解决方案</li>
+<li>追踪用户活跃度</li>
+<li>自定义事件和用户属性</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 持续更新</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;Firebase/Analytics&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>3. SwiftyStoreKit</h3>
+<ul>
+<li><strong>作者</strong>: Andrea Bizzotto</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/bizz84/SwiftyStoreKit" target="_blank" rel="noopener noreferrer">bizz84/SwiftyStoreKit</a></li>
+<li><strong>用途</strong>: App 内购</li>
+<li><strong>特点</strong>:
+<ul>
+<li>轻量级内购框架</li>
+<li>支持 iOS 8.0+、tvOS 9.0+、macOS 10.10+</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2023年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;SwiftyStoreKit&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>4. PromiseKit</h3>
+<ul>
+<li><strong>作者</strong>: PromiseKit</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/mxcl/PromiseKit" target="_blank" rel="noopener noreferrer">mxcl/PromiseKit</a></li>
+<li><strong>用途</strong>: Promises/A+ 实现</li>
+<li><strong>特点</strong>:
+<ul>
+<li>周到和完整的 promises 实现</li>
+<li>优秀的 Objective-C 桥接</li>
+<li>支持 iOS、macOS、tvOS、watchOS</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2023年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;PromiseKit&#x27;</span>, <span class="hljs-string">&#x27;~&gt; 8.0&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>5. AsyncDisplayKit (Texture)</h3>
+<ul>
+<li><strong>作者</strong>: Facebook</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/TextureGroup/Texture" target="_blank" rel="noopener noreferrer">TextureGroup/Texture</a></li>
+<li><strong>用途</strong>: 异步 UI SDK</li>
+<li><strong>特点</strong>:
+<ul>
+<li>异步渲染，保持 60 FPS</li>
+<li>高性能列表视图</li>
+<li>智能 UI 布局</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2022年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;Texture&#x27;</span>, <span class="hljs-string">&#x27;~&gt; 3.0&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>6. iRate</h3>
+<ul>
+<li><strong>作者</strong>: Nick Lockwood</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/nicklockwood/iRate" target="_blank" rel="noopener noreferrer">nicklockwood/iRate</a></li>
+<li><strong>用途</strong>: App 评分提醒</li>
+<li><strong>特点</strong>:
+<ul>
+<li>自动在合适时机提示用户评分</li>
+<li>高度可配置</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2020年（稳定项目）</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;iRate&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>7. GameCenterManager</h3>
+<ul>
+<li><strong>作者</strong>: Nvd</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/Nvd/GameCenterManager" target="_blank" rel="noopener noreferrer">Nvd/GameCenterManager</a></li>
+<li><strong>用途</strong>: Game Center 管理</li>
+<li><strong>特点</strong>:
+<ul>
+<li>简化 Game Center 的使用</li>
+<li>简单快速的 API</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2020年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;GameCenterManager&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>8. Onboard</h3>
+<ul>
+<li><strong>作者</strong>: mamaral</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/mamaral/Onboard" target="_blank" rel="noopener noreferrer">mamaral/Onboard</a></li>
+<li><strong>用途</strong>: 用户引导页</li>
+<li><strong>特点</strong>:
+<ul>
+<li>几行代码创建引导页</li>
+<li>漂亮、引人入胜的体验</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2021年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;Onboard&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>9. Natalie</h3>
+<ul>
+<li><strong>作者</strong>: Marcin Krzyzanowski</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/krzyzanowskim/Natalie" target="_blank" rel="noopener noreferrer">krzyzanowskim/Natalie</a></li>
+<li><strong>用途</strong>: Storyboard 代码生成器</li>
+<li><strong>特点</strong>:
+<ul>
+<li>从 storyboard 生成 Swift 代码</li>
+<li>减少字符串作为标识符的使用</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2022年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;Natalie&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>10. Ensembles</h3>
+<ul>
+<li><strong>作者</strong>: Drew McCormack</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/drewmccormack/Ensembles" target="_blank" rel="noopener noreferrer">drewmccormack/Ensembles</a></li>
+<li><strong>用途</strong>: Core Data 同步</li>
+<li><strong>特点</strong>:
+<ul>
+<li>扩展 Apple 的 Core Data 框架</li>
+<li>为 Mac OS 和 iOS 添加点对点同步</li>
+<li>支持多个 SQLite persistent store 通过文件同步平台（如 iCloud 或 Dropbox）耦合</li>
+<li>容易扩展以支持任何能够在设备之间移动文件的服务</li>
+<li>支持 Objective-C 和 Swift</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2021年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;Ensembles&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>11. SweetAlert</h3>
+<ul>
+<li><strong>作者</strong>: codestergit</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/codestergit/SweetAlert-iOS" target="_blank" rel="noopener noreferrer">codestergit/SweetAlert-iOS</a></li>
+<li><strong>用途</strong>: 带动画的弹窗</li>
+<li><strong>特点</strong>:
+<ul>
+<li>带动画效果的弹窗封装</li>
+<li>美观的 UI</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2021年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;SweetAlert-iOS&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>12. PNChart-Swift</h3>
+<ul>
+<li><strong>作者</strong>: kevinzhow</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/kevinzhow/PNChart-Swift" target="_blank" rel="noopener noreferrer">kevinzhow/PNChart-Swift</a></li>
+<li><strong>用途</strong>: 带动画的图表控件</li>
+<li><strong>特点</strong>:
+<ul>
+<li>支持多种图表类型</li>
+<li>炫酷的动画效果</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2019年（稳定项目）</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;PNChart-Swift&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>13. IAPHelper</h3>
+<ul>
+<li><strong>作者</strong>: Apple</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/mhergon/IAPHelper" target="_blank" rel="noopener noreferrer">mhergon/IAPHelper</a></li>
+<li><strong>用途</strong>: App 内购封装帮手</li>
+<li><strong>特点</strong>:
+<ul>
+<li>简化内购流程</li>
+<li>减少样板代码</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2020年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;IAPHelper&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>14. TAPromotee</h3>
+<ul>
+<li><strong>作者</strong>: Tim Anglade</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/TimAnglade/TAPromotee" target="_blank" rel="noopener noreferrer">TimAnglade/TAPromotee</a></li>
+<li><strong>用途</strong>: App 交叉推广</li>
+<li><strong>特点</strong>:
+<ul>
+<li>在 app 中交叉提示</li>
+<li>置入界面</li>
+<li>简单易用</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2019年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;TAPromotee&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>15. FontBlaster</h3>
+<ul>
+<li><strong>作者</strong>: Arthur Sabintsev</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/ArtSabintsev/FontBlaster" target="_blank" rel="noopener noreferrer">ArtSabintsev/FontBlaster</a></li>
+<li><strong>用途</strong>: 轻松在 app 中加载自定义字体</li>
+<li><strong>特点</strong>:
+<ul>
+<li>简化字体加载流程</li>
+<li>支持动态加载</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2021年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;FontBlaster&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>16. FontAwesomeKit</h3>
+<ul>
+<li><strong>作者</strong>: Pride Chung</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/PrideChung/FontAwesomeKit" target="_blank" rel="noopener noreferrer">PrideChung/FontAwesomeKit</a></li>
+<li><strong>用途</strong>: 添加酷字体到 app 中</li>
+<li><strong>特点</strong>:
+<ul>
+<li>支持 Font Awesome</li>
+<li>简单易用的字体 API</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2020年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;FontAwesomeKit&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>17. Swift-Font-Awesome</h3>
+<ul>
+<li><strong>作者</strong>: hoorace</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/hoorace/Swift-Font-Awesome" target="_blank" rel="noopener noreferrer">hoorace/Swift-Font-Awesome</a></li>
+<li><strong>用途</strong>: Font Awesome Swift 支持</li>
+<li><strong>特点</strong>:
+<ul>
+<li>Font Awesome 5+ 支持</li>
+<li>纯 Swift 实现</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2023年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;Swift-Font-Awesome&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>18. SwiftLint</h3>
+<ul>
+<li><strong>作者</strong>: Realm</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/realm/SwiftLint" target="_blank" rel="noopener noreferrer">realm/SwiftLint</a></li>
+<li><strong>用途</strong>: 代码规范检查</li>
+<li><strong>特点</strong>:
+<ul>
+<li>Swift 代码风格检查</li>
+<li>支持自定义规则</li>
+<li>与 Xcode 集成</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2024年（持续活跃维护）</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;SwiftLint&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<h3>19. swiftz</h3>
+<ul>
+<li><strong>作者</strong>: TypeLift</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/typelift/swiftz" target="_blank" rel="noopener noreferrer">typelift/swiftz</a></li>
+<li><strong>用途</strong>: 函数式编程标准库</li>
+<li><strong>特点</strong>:
+<ul>
+<li>Swift 中的函数式编程工具</li>
+<li>类型安全和不可变性</li>
+<li>类似于 Haskell 的 Prelude</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2023年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;Swiftz&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<hr>
+<h2>下拉刷新库</h2>
+<h3>1. BreakOutToRefresh</h3>
+<ul>
+<li><strong>用途</strong>: 打砖块动画的下拉刷新</li>
+<li><strong>特点</strong>:
+<ul>
+<li>独特的打砖块游戏动画</li>
+<li>交互性强</li>
+</ul>
+</li>
+</ul>
+<h3>2. SDRefreshView</h3>
+<ul>
+<li><strong>用途</strong>: 简单易用的上拉和下拉刷新</li>
+<li><strong>特点</strong>:
+<ul>
+<li>集成简单</li>
+<li>易于使用</li>
+</ul>
+</li>
+</ul>
+<h3>3. ZLSwiftRefresh</h3>
+<ul>
+<li><strong>用途</strong>: 下拉刷新/上拉加载更多</li>
+<li><strong>特点</strong>:
+<ul>
+<li>支持自定义动画</li>
+<li>集成简单</li>
+</ul>
+</li>
+</ul>
+<h3>4. GearRefreshControl</h3>
+<ul>
+<li><strong>用途</strong>: 精细的下拉刷新</li>
+<li><strong>特点</strong>:
+<ul>
+<li>非常精细的设计</li>
+<li>做得很细心</li>
+</ul>
+</li>
+</ul>
+<h3>5. refresher</h3>
+<ul>
+<li><strong>用途</strong>: 简洁清爽的下拉刷新</li>
+<li><strong>特点</strong>:
+<ul>
+<li>界面简洁</li>
+<li>代码清爽</li>
+</ul>
+</li>
+</ul>
+<h3>6. PullToBounce</h3>
+<ul>
+<li><strong>用途</strong>: 弹性动画的下拉刷新</li>
+<li><strong>特点</strong>:
+<ul>
+<li>非常炫酷的弹性动画</li>
+<li>视觉效果好</li>
+</ul>
+</li>
+</ul>
+<h3>7. RCTRefreshControl</h3>
+<ul>
+<li><strong>用途</strong>: QQ 的橡皮糖下拉刷新</li>
+<li><strong>特点</strong>:
+<ul>
+<li>仿 QQ 橡皮糖效果</li>
+<li>有趣的交互体验</li>
+</ul>
+</li>
+</ul>
+<h3>8. PullToRefresh</h3>
+<ul>
+<li><strong>用途</strong>: 刷新动画可定制的下拉数据请求更新组件</li>
+<li><strong>特点</strong>:
+<ul>
+<li>动画可定制</li>
+<li>数据请求更新</li>
+</ul>
+</li>
+</ul>
+<h3>9. MLSwiftBasic</h3>
+<ul>
+<li><strong>用途</strong>: 集合多种功能的 Swift 库</li>
+<li><strong>特点</strong>:
+<ul>
+<li>自定义导航栏</li>
+<li>下拉刷新/上拉加载更多</li>
+<li>视觉效果</li>
+<li>好用分类等</li>
+<li>耦合性很低</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2>新增推荐</h2>
+<h3>1. DCFrame</h3>
+<ul>
+<li><strong>作者</strong>: bytedance</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/bytedance/DCFrame" target="_blank" rel="noopener noreferrer">bytedance/DCFrame</a></li>
+<li><strong>用途</strong>: 复杂列表/网格框架</li>
+<li><strong>特点</strong>:
+<ul>
+<li>字节跳动开源的列表框架</li>
+<li>支持复杂的列表布局</li>
+<li>高性能</li>
+</ul>
+</li>
+<li><strong>最后更新</strong>: 2024年</li>
+<li><strong>安装</strong>:<pre><code class="language-ruby">pod <span class="hljs-string">&#x27;DCFrame&#x27;</span>
+</code></pre>
+</li>
+</ul>
+<hr>
+<h2>其他推荐</h2>
+<h3>其他库</h3>
+<ul>
+<li><strong>SQLite.swift</strong>: 简单、轻量的 SQLite 封装库</li>
+<li><strong>SugarRecord</strong>: 基于 CoreData 与 Realm 的好用封装</li>
+<li><strong>MLSwiftBasic</strong>: 集合自定义导航栏、下拉刷新/上拉加载更多、视觉效果、好用分类等等一系列，却耦合性很低的Swift库!</li>
+</ul>
+<hr>
+<h2>使用建议</h2>
+<ol>
+<li><strong>选择活跃维护的库</strong>: 优先选择最近有更新的项目</li>
+<li><strong>查看 Stars 和 Forks</strong>: 社区认可度高的库通常更可靠</li>
+<li><strong>阅读文档</strong>: 确保库的功能满足项目需求</li>
+<li><strong>版本兼容性</strong>: 注意库对 iOS 版本的要求</li>
+<li><strong>许可证</strong>: 确认库的开源许可证适合项目使用</li>
+</ol>
+<hr>
+<h2>参考资源</h2>
+<ul>
+<li><a href="https://iosdevweekly.com/" target="_blank" rel="noopener noreferrer">iOS Dev Weekly</a></li>
+<li><a href="https://github.com/trending/swift?since=daily" target="_blank" rel="noopener noreferrer">Swift Trending on GitHub</a></li>
+<li><a href="https://github.com/vsouza/awesome-ios" target="_blank" rel="noopener noreferrer">Awesome Swift</a></li>
+<li><a href="https://www.zhihu.com/question/28816900/answer/76634312" target="_blank" rel="noopener noreferrer">知乎问答：Swift 有哪些优秀的第三方库？</a></li>
+</ul>
+<hr>
+<p><em>文档最后更新时间：2026-02-27</em></p>
+
+      <hr>
+      <div class="related-readings"><h2>知识库导航</h2><p><a href="/archives/#知识库">返回知识库文章列表</a> · <a href="/tags/">浏览全部标签</a></p></div>
+    </article>
+  </main>
+  <footer class="site-footer-new"><div class="footer-metrics"><span>访问 <strong data-metric-total>—</strong></span><span>运行 <strong data-metric-days>—</strong> 天</span></div><span><a href="/privacy/">隐私政策</a> · <a href="/contact/">联系</a></span><span>© 2026 TechNotes</span><span>Built with HTML &amp; CSS · No external runtime</span></footer>
+  <script src="/scripts/metrics.js"></script>
+</body>
+</html>

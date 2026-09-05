@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#5968d9"/>
+    <stop offset="1" stop-color="#48b8a2"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.22" cy="0.16" r="0.78">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0.25"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="800" height="420" fill="url(#bg)"/>
+<rect width="800" height="420" fill="url(#glow)"/>
+<circle cx="692" cy="70" r="150" fill="#ffffff" opacity="0.08"/>
+<circle cx="94" cy="366" r="164" fill="#ffffff" opacity="0.06"/>
+<g transform="translate(400 186)" fill="none" stroke="#ffffff" stroke-width="10" stroke-linejoin="round" opacity="0.94">
+  <path d="M-112-62h72c22 0 40 18 40 40v112c-12-14-29-21-52-21h-60z"/>
+  <path d="M112-62H40c-22 0-40 18-40 40v112c12-14 29-21 52-21h60z"/>
+  <path d="M-86-28h49M-86 8h49M86-28H37M86 8H37" stroke-width="8" stroke-linecap="round" opacity="0.78"/>
+</g>
+<text x="400" y="390" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#ffffff" opacity="0.84" letter-spacing="4">TECH NOTES · KNOWLEDGE BASE</text>
+</svg>

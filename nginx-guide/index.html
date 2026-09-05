@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="8分钟带你深入浅出搞懂 Nginx，包含正向/反向代理、Master-Worker模式、高并发处理、配置详解等内容">
+  <title>Nginx 综合指南 · 知识库 · TechNotes</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/branding/technotes-favicon.svg"><link rel="icon" type="image/png" sizes="64x64" href="/assets/branding/technotes-favicon-64.png"><link rel="apple-touch-icon" href="/assets/branding/technotes-apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5660839943345122" crossorigin="anonymous"></script>
+</head>
+<body class="element-theme">
+  <header class="el-header site-header"><div class="site-header-inner"><a class="brand" href="/"><img class="brand-logo" src="/assets/branding/technotes-logo-icon.png" alt="TechNotes"><span class="brand-copy"><span class="brand-name">TechNotes</span><span class="brand-subtitle">Knowledge Base</span></span></a><nav class="el-menu site-menu" aria-label="主导航"><a href="/">首页</a><a class="is-active" href="/archives/">文章</a><a href="/tags/">标签</a><a href="/tools/">工具</a><a href="/software/">资源推荐</a><a href="/libs/">开发库指南</a><a href="/about/">关于</a></nav><a class="el-button el-button--text header-rss" href="/atom.xml">RSS</a></div></header>
+  <nav class="breadcrumb" aria-label="面包屑"><ol><li><a href="/">首页</a></li><li><a href="/archives/#知识库">知识库</a></li><li class="current" aria-current="page">Nginx 综合指南</li></ol></nav>
+  <main class="el-main article-shell">
+    <article class="el-card article-card">
+      <div class="article-cover"><img class="cover-img" src="/assets/covers/cover-notes-knowledge.svg" alt="Nginx 综合指南 封面"></div>
+      <div class="post-topline"><span class="el-tag el-tag--primary">知识库</span><time>2026-08-31 更新 · 约 7 分钟</time></div>
+      <h1>Nginx 综合指南</h1>
+      <p class="article-lead">8分钟带你深入浅出搞懂 Nginx，包含正向/反向代理、Master-Worker模式、高并发处理、配置详解等内容</p>
+      <hr>
+<p>原文链接：<a href="https://zhuanlan.zhihu.com/p/34943332" target="_blank" rel="noopener noreferrer">https://zhuanlan.zhihu.com/p/34943332</a></p>
+<p>作者：张丰哲 - 简书</p>
+<hr>
+<h2>引言</h2>
+<p><img src="/assets/articles/notes/nginx-guide/image01.jpg" alt="Nginx Architecture"></p>
+<p>Nginx 是一款轻量级的 Web 服务器、反向代理服务器，由于它的内存占用少，启动极快，高并发能力强，被广泛应用于各大互联网公司。</p>
+<hr>
+<h2>一、反向代理服务器？</h2>
+<p><img src="/assets/articles/notes/nginx-guide/image02.jpg" alt="Proxy Comparison"></p>
+<h3>1.1 正向代理</h3>
+<p><strong>定义</strong>：代理客户端</p>
+<p><strong>特点</strong>：</p>
+<ul>
+<li>客户端知道目标</li>
+<li>目标不知道客户端通过 VPN 访问</li>
+</ul>
+<p><strong>示例</strong>：VPN 访问谷歌</p>
+<h3>1.2 反向代理</h3>
+<p><strong>定义</strong>：代理服务器端</p>
+<p><strong>特点</strong>：</p>
+<ul>
+<li>对客户端透明</li>
+<li>客户端不知道实际服务器的存在</li>
+</ul>
+<p><strong>示例</strong>：外网访问百度时，Nginx 转发到内网服务器</p>
+<hr>
+<h2>二、Nginx 的 Master-Worker 模式</h2>
+<p><img src="/assets/articles/notes/nginx-guide/image03.jpg" alt="Master-Worker"></p>
+<h3>2.1 Master 进程作用</h3>
+<ul>
+<li>读取并验证配置文件 nginx.conf</li>
+<li>管理 worker 进程</li>
+</ul>
+<h3>2.2 Worker 进程作用</h3>
+<ul>
+<li>每一个 Worker 进程都维护一个线程（避免线程切换）</li>
+<li>处理连接和请求</li>
+<li>Worker 进程个数由配置文件决定，一般和 CPU 个数相关</li>
+</ul>
+<hr>
+<h2>三、Nginx 如何做到热部署？</h2>
+<h3>3.1 方案一</h3>
+<ul>
+<li>修改配置文件后，主进程推送给 worker 进程更新配置信息</li>
+</ul>
+<h3>3.2 方案二（Nginx 采用的方式）</h3>
+<ul>
+<li>重新生成新的 worker 进程处理新请求</li>
+<li>老的 worker 进程处理完旧请求后 kill 掉</li>
+</ul>
+<p><strong>优势</strong>：保证服务不中断，平滑升级</p>
+<hr>
+<h2>四、Nginx 如何做到高并发下的高效处理？</h2>
+<h3>4.1 关键技术</h3>
+<ol>
+<li><strong>Worker 进程个数与 CPU 绑定</strong></li>
+<li><strong>Worker 进程内部包含一个线程高效回环处理请求</strong></li>
+<li><strong>采用 Linux 的 epoll 模型</strong></li>
+</ol>
+<h3>4.2 epoll 模型特点</h3>
+<ul>
+<li>基于事件驱动机制</li>
+<li>监控多个事件是否准备完毕</li>
+<li>异步处理</li>
+<li>Worker 只需要从 epoll 队列循环处理</li>
+</ul>
+<p><strong>优势</strong>：相比传统的 select/poll 模型，性能大幅提升</p>
+<hr>
+<h2>五、Nginx 挂了怎么办？</h2>
+<p><img src="/assets/articles/notes/nginx-guide/image04.jpg" alt="High Availability"></p>
+<h3>5.1 解决方案</h3>
+<p><strong>Keepalived + Nginx 实现高可用</strong></p>
+<h3>5.2 实现思路</h3>
+<ol>
+<li>请求通过 Keepalived（虚拟 IP，VIP）</li>
+<li>Keepalived 监控 Nginx 的生命状态</li>
+<li>提供脚本定期检查 Nginx 进程状态</li>
+<li>实现 Nginx 故障切换</li>
+</ol>
+<p><strong>优势</strong>：当主 Nginx 故障时，备份 Nginx 立即接管服务</p>
+<hr>
+<h2>六、主战场：nginx.conf</h2>
+<h3>6.1 虚拟主机配置</h3>
+<p><strong>作为 web server 处理静态资源：</strong></p>
+<ul>
+<li>location 正则匹配</li>
+<li>动静分离</li>
+<li>不同域名管理静态资源和日志文件</li>
+<li>IP 访问控制（黑名单模块）</li>
+</ul>
+<p><strong>配置示例：</strong></p>
+<pre><code class="language-nginx"><span class="hljs-section">server</span> {
+    <span class="hljs-attribute">listen</span> <span class="hljs-number">80</span>;
+    <span class="hljs-attribute">server_name</span> example.com;
+
+    <span class="hljs-section">location</span> / {
+        <span class="hljs-attribute">root</span> /var/www/html;
+        <span class="hljs-attribute">index</span> index.html;
+    }
+
+    <span class="hljs-comment"># 静态资源</span>
+    <span class="hljs-section">location</span> <span class="hljs-regexp">~* \.(jpg|jpeg|png|gif|css|js)$</span> {
+        <span class="hljs-attribute">root</span> /var/www/static;
+    }
+}
+</code></pre>
+<h3>6.2 反向代理【proxy_pass】</h3>
+<p><strong>特点：</strong></p>
+<ul>
+<li><code>root</code> 替换成 <code>proxy_pass</code></li>
+<li><code>root</code> 说明是静态资源</li>
+<li><code>proxy_pass</code> 说明是动态请求，需要转发</li>
+<li>可以自定义设置 HTTP HEADER</li>
+</ul>
+<p><strong>配置示例：</strong></p>
+<pre><code class="language-nginx"><span class="hljs-section">server</span> {
+    <span class="hljs-attribute">listen</span> <span class="hljs-number">80</span>;
+    <span class="hljs-attribute">server_name</span> example.com;
+
+    <span class="hljs-section">location</span> / {
+        <span class="hljs-attribute">proxy_pass</span> http://backend_server;
+        <span class="hljs-attribute">proxy_set_header</span> Host <span class="hljs-variable">$host</span>;
+        <span class="hljs-attribute">proxy_set_header</span> X-Real-IP <span class="hljs-variable">$remote_addr</span>;
+    }
+}
+</code></pre>
+<h3>6.3 负载均衡【upstream】</h3>
+<p><strong>功能：</strong></p>
+<ul>
+<li>通过 upstream 定义一组服务器</li>
+<li>指定负载策略：IPHASH、加权轮调、最少连接</li>
+<li>健康检查策略</li>
+</ul>
+<p><strong>配置示例：</strong></p>
+<pre><code class="language-nginx"><span class="hljs-section">upstream</span> backend {
+    <span class="hljs-attribute">server</span> <span class="hljs-number">192.168.1.1:8080</span> weight=<span class="hljs-number">2</span>;
+    <span class="hljs-attribute">server</span> <span class="hljs-number">192.168.1.2:8080</span>;
+    <span class="hljs-attribute">server</span> <span class="hljs-number">192.168.1.3:8080</span> backup;
+}
+
+<span class="hljs-section">server</span> {
+    <span class="hljs-section">location</span> / {
+        <span class="hljs-attribute">proxy_pass</span> http://backend;
+    }
+}
+</code></pre>
+<p><strong>负载策略说明：</strong></p>
+<ul>
+<li><strong>IPHASH</strong>：根据 IP 分配，保证同一用户访问同一服务器</li>
+<li><strong>加权轮调</strong>：根据权重分配请求</li>
+<li><strong>最少连接</strong>：分配给连接数最少的服务器</li>
+</ul>
+<p><strong>注意事项：</strong></p>
+<ul>
+<li>用户状态保存（Session 会话信息）不能保存在服务器上</li>
+<li>建议使用 Redis 等外部存储共享 Session</li>
+</ul>
+<h3>6.4 缓存</h3>
+<p><strong>功能：</strong></p>
+<ul>
+<li>Nginx 提供的加速访问机制</li>
+<li>指定目录存储到磁盘上</li>
+</ul>
+<p><strong>配置示例：</strong></p>
+<pre><code class="language-nginx"><span class="hljs-attribute">proxy_cache_path</span> /var/cache/nginx levels=<span class="hljs-number">1</span>:<span class="hljs-number">2</span> keys_zone=my_cache:<span class="hljs-number">10m</span> max_size=<span class="hljs-number">1g</span>;
+
+<span class="hljs-section">server</span> {
+    <span class="hljs-section">location</span> / {
+        <span class="hljs-attribute">proxy_cache</span> my_cache;
+        <span class="hljs-attribute">proxy_cache_valid</span> <span class="hljs-number">200</span> <span class="hljs-number">60m</span>;
+        <span class="hljs-attribute">proxy_pass</span> http://backend;
+    }
+}
+</code></pre>
+<hr>
+<h2>七、总结</h2>
+<p>Nginx 的核心优势：</p>
+<ol>
+<li><strong>轻量级</strong>：内存占用少，启动极快</li>
+<li><strong>高并发</strong>：采用 epoll 模型，性能出色</li>
+<li><strong>热部署</strong>：不中断服务的情况下更新配置</li>
+<li><strong>高可用</strong>：配合 Keepalived 实现故障切换</li>
+<li><strong>功能丰富</strong>：虚拟主机、反向代理、负载均衡、缓存等</li>
+</ol>
+<hr>
+<h2>参考文章</h2>
+<ul>
+<li>Nginx 详解</li>
+<li>一文详解负载均衡和反向代理的真实区别</li>
+</ul>
+<hr>
+<p><em>文档生成时间：2026-02-27</em></p>
+
+      <hr>
+      <div class="related-readings"><h2>知识库导航</h2><p><a href="/archives/#知识库">返回知识库文章列表</a> · <a href="/tags/">浏览全部标签</a></p></div>
+    </article>
+  </main>
+  <footer class="site-footer-new"><div class="footer-metrics"><span>访问 <strong data-metric-total>—</strong></span><span>运行 <strong data-metric-days>—</strong> 天</span></div><span><a href="/privacy/">隐私政策</a> · <a href="/contact/">联系</a></span><span>© 2026 TechNotes</span><span>Built with HTML &amp; CSS · No external runtime</span></footer>
+  <script src="/scripts/metrics.js"></script>
+</body>
+</html>

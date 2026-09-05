@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GCDWebServer 是 iOS/macOS 上的轻量级 HTTP 服务器库，支持 WebDAV、文件上传下载等丰富功能">
+  <title>GCDWebServer 基础使用指南 · 知识库 · TechNotes</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/branding/technotes-favicon.svg"><link rel="icon" type="image/png" sizes="64x64" href="/assets/branding/technotes-favicon-64.png"><link rel="apple-touch-icon" href="/assets/branding/technotes-apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5660839943345122" crossorigin="anonymous"></script>
+</head>
+<body class="element-theme">
+  <header class="el-header site-header"><div class="site-header-inner"><a class="brand" href="/"><img class="brand-logo" src="/assets/branding/technotes-logo-icon.png" alt="TechNotes"><span class="brand-copy"><span class="brand-name">TechNotes</span><span class="brand-subtitle">Knowledge Base</span></span></a><nav class="el-menu site-menu" aria-label="主导航"><a href="/">首页</a><a class="is-active" href="/archives/">文章</a><a href="/tags/">标签</a><a href="/tools/">工具</a><a href="/software/">资源推荐</a><a href="/libs/">开发库指南</a><a href="/about/">关于</a></nav><a class="el-button el-button--text header-rss" href="/atom.xml">RSS</a></div></header>
+  <nav class="breadcrumb" aria-label="面包屑"><ol><li><a href="/">首页</a></li><li><a href="/archives/#知识库">知识库</a></li><li class="current" aria-current="page">GCDWebServer 基础使用指南</li></ol></nav>
+  <main class="el-main article-shell">
+    <article class="el-card article-card">
+      <div class="article-cover"><img class="cover-img" src="/assets/covers/cover-notes-knowledge.svg" alt="GCDWebServer 基础使用指南 封面"></div>
+      <div class="post-topline"><span class="el-tag el-tag--primary">知识库</span><time>2026-08-31 更新 · 约 22 分钟</time></div>
+      <h1>GCDWebServer 基础使用指南</h1>
+      <p class="article-lead">GCDWebServer 是 iOS/macOS 上的轻量级 HTTP 服务器库，支持 WebDAV、文件上传下载等丰富功能</p>
+      <hr>
+<p>原文链接：<a href="https://xiaovv.me/2018/11/30/GCDWebServer-BasicUse/" target="_blank" rel="noopener noreferrer">https://xiaovv.me/2018/11/30/GCDWebServer-BasicUse/</a></p>
+<p>发布日期：2018年11月30日</p>
+<hr>
+<h2>一、GCDWebServer 介绍</h2>
+<h3>1.1 特点</h3>
+<ul>
+<li><strong>设计优雅</strong>：仅4个核心类（server, connection, request, response）</li>
+<li><strong>API 良好</strong>：注释齐全，易于定制</li>
+<li><strong>性能优秀</strong>：基于 GCD 的事件驱动模型</li>
+<li><strong>开源许可</strong>：不依赖第三方源码，遵循 BSD 许可</li>
+</ul>
+<h3>1.2 支持的功能</h3>
+<ul>
+<li>异步 HTTP 请求处理</li>
+<li>内存优化的流处理</li>
+<li>解析 HTML 表单（application/x-www-form-urlencoded 或 multipart/form-data）</li>
+<li>JSON 解析与序列化</li>
+<li>分块传输编码、Gzip 压缩</li>
+<li>本地文件服务、密码保护</li>
+<li>前后台自动处理、IPv4/IPv6 支持</li>
+<li>文件上传下载（GCDWebUploader）</li>
+<li>WebDAV 服务（GCDWebDAVServer）</li>
+</ul>
+<h3>1.3 不支持的功能</h3>
+<ul>
+<li>长连接</li>
+<li>HTTPS 请求</li>
+</ul>
+<h3>1.4 应用场景</h3>
+<ul>
+<li>无线 U 盘类 App</li>
+<li>无线相册</li>
+<li>文件导入/导出功能</li>
+</ul>
+<h3>1.5 GitHub 主页</h3>
+<p><a href="https://github.com/swisspol/GCDWebServer" target="_blank" rel="noopener noreferrer">https://github.com/swisspol/GCDWebServer</a></p>
+<hr>
+<h2>二、安装配置</h2>
+<h3>CocoaPods 依赖</h3>
+<pre><code class="language-ruby">pod <span class="hljs-string">&quot;GCDWebServer&quot;</span>, <span class="hljs-string">&quot;~&gt; 3.0&quot;</span>
+pod <span class="hljs-string">&quot;GCDWebServer/WebUploader&quot;</span>, <span class="hljs-string">&quot;~&gt; 3.0&quot;</span>
+pod <span class="hljs-string">&quot;GCDWebServer/WebDAV&quot;</span>, <span class="hljs-string">&quot;~&gt; 3.0&quot;</span>
+</code></pre>
+<hr>
+<h2>三、实现简单的 HTTP 服务器</h2>
+<h3>功能</h3>
+<p>启动本地 HTTP 服务（端口 8080），返回欢迎页面。</p>
+<h3>Swift 代码示例</h3>
+<pre><code class="language-swift"><span class="hljs-keyword">import</span> UIKit
+<span class="hljs-keyword">import</span> GCDWebServer
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ViewController</span>: <span class="hljs-title class_ inherited__">UIViewController</span> {
+    <span class="hljs-keyword">override</span> <span class="hljs-keyword">func</span> <span class="hljs-title function_">viewDidLoad</span>() {
+        <span class="hljs-keyword">super</span>.viewDidLoad()
+        <span class="hljs-keyword">let</span> webServer <span class="hljs-operator">=</span> <span class="hljs-type">GCDWebServer</span>()
+        webServer.addDefaultHandler(forMethod: <span class="hljs-string">&quot;GET&quot;</span>, request: <span class="hljs-type">GCDWebServerRequest</span>.<span class="hljs-keyword">self</span>) { request <span class="hljs-keyword">in</span>
+            <span class="hljs-keyword">let</span> html <span class="hljs-operator">=</span> <span class="hljs-string">&quot;&lt;html&gt;&lt;body&gt;欢迎访问 &lt;b&gt;hangge.com&lt;/b&gt;&lt;/body&gt;&lt;/html&gt;&quot;</span>
+            <span class="hljs-keyword">return</span> <span class="hljs-type">GCDWebServerDataResponse</span>(html: html)
+        }
+        webServer.start(withPort: <span class="hljs-number">8080</span>, bonjourName: <span class="hljs-string">&quot;GCD Web Server&quot;</span>)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;服务启动成功，使用你的浏览器访问：<span class="hljs-subst">\(webServer.serverURL<span class="hljs-operator">!</span>)</span>&quot;</span>)
+    }
+}
+</code></pre>
+<h3>Objective-C 代码示例</h3>
+<pre><code class="language-objc"><span class="hljs-meta">#import <span class="hljs-string">&quot;ViewController.h&quot;</span></span>
+<span class="hljs-meta">#import <span class="hljs-string">&lt;GCDWebServer.h&gt;</span></span>
+<span class="hljs-meta">#import <span class="hljs-string">&lt;GCDWebServerDataResponse.h&gt;</span></span>
+
+<span class="hljs-class"><span class="hljs-keyword">@implementation</span> <span class="hljs-title">ViewController</span></span>
+- (<span class="hljs-type">void</span>)viewDidLoad {
+    [<span class="hljs-variable language_">super</span> viewDidLoad];
+    GCDWebServer *webServer = [[GCDWebServer alloc] init];
+    [webServer addDefaultHandlerForMethod:<span class="hljs-string">@&quot;GET&quot;</span> requestClass:[GCDWebServerRequest <span class="hljs-keyword">class</span>] processBlock:^GCDWebServerResponse * _Nullable(__kindof GCDWebServerRequest * _Nonnull request) {
+        <span class="hljs-built_in">NSString</span> *html = <span class="hljs-string">@&quot;&lt;html&gt;&lt;body&gt;欢迎访问 &lt;b&gt;hangge.com&lt;/b&gt;&lt;/body&gt;&lt;/html&gt;&quot;</span>;
+        <span class="hljs-keyword">return</span> [GCDWebServerDataResponse responseWithHTML:html];
+    }];
+    [webServer startWithPort:<span class="hljs-number">8080</span> bonjourName:<span class="hljs-string">@&quot;GCD Web Server&quot;</span>];
+    <span class="hljs-built_in">NSLog</span>(<span class="hljs-string">@&quot;服务启动成功，使用你的浏览器访问：%@&quot;</span>, webServer.serverURL);
+}
+<span class="hljs-keyword">@end</span>
+</code></pre>
+<hr>
+<h2>四、异步响应 HTTP 请求</h2>
+<h3>功能</h3>
+<p>模拟耗时操作（如网络请求），5 秒后返回响应。</p>
+<h3>Swift 代码示例</h3>
+<pre><code class="language-swift">webServer.addDefaultHandler(forMethod: <span class="hljs-string">&quot;GET&quot;</span>, request: <span class="hljs-type">GCDWebServerRequest</span>.<span class="hljs-keyword">self</span>, asyncProcessBlock: { (request, completionBlock) <span class="hljs-keyword">in</span>
+    <span class="hljs-type">DispatchQueue</span>.main.asyncAfter(deadline: .now() <span class="hljs-operator">+</span> <span class="hljs-number">5</span>) {
+        <span class="hljs-keyword">let</span> html <span class="hljs-operator">=</span> <span class="hljs-string">&quot;&lt;html&gt;&lt;body&gt;欢迎访问 &lt;b&gt;hangge.com&lt;/b&gt;&lt;/body&gt;&lt;/html&gt;&quot;</span>
+        <span class="hljs-keyword">let</span> response <span class="hljs-operator">=</span> <span class="hljs-type">GCDWebServerDataResponse</span>(html: html)
+        completionBlock(response)
+    }
+})
+</code></pre>
+<h3>Objective-C 代码示例</h3>
+<pre><code class="language-objc">[webServer addDefaultHandlerForMethod:<span class="hljs-string">@&quot;GET&quot;</span> requestClass:[GCDWebServerRequest <span class="hljs-keyword">class</span>] asyncProcessBlock:^(__kindof GCDWebServerRequest * _Nonnull request, GCDWebServerCompletionBlock _Nonnull completionBlock) {
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(<span class="hljs-number">5</span> * <span class="hljs-built_in">NSEC_PER_SEC</span>)), dispatch_get_main_queue(), ^{
+        <span class="hljs-built_in">NSString</span> *html = <span class="hljs-string">@&quot;&lt;html&gt;&lt;body&gt;欢迎访问 &lt;b&gt;xiaovv.me&lt;/b&gt;&lt;/body&gt;&lt;/html&gt;&quot;</span>;
+        GCDWebServerDataResponse *reponse = [GCDWebServerDataResponse responseWithHTML:html];
+        completionBlock(reponse);
+    });
+}];
+</code></pre>
+<hr>
+<h2>五、HTTP 请求重定向</h2>
+<h3>功能</h3>
+<p>将根路径 <code>/</code> 重定向至 <code>/index.html</code>。</p>
+<h3>Swift 代码示例</h3>
+<pre><code class="language-swift">webServer.addHandler(forMethod: <span class="hljs-string">&quot;GET&quot;</span>, path: <span class="hljs-string">&quot;/&quot;</span>, request: <span class="hljs-type">GCDWebServerRequest</span>.<span class="hljs-keyword">self</span>) { request <span class="hljs-keyword">in</span>
+    <span class="hljs-keyword">let</span> url <span class="hljs-operator">=</span> <span class="hljs-type">URL</span>(string: <span class="hljs-string">&quot;index.html&quot;</span>, relativeTo: request.url)
+    <span class="hljs-keyword">return</span> <span class="hljs-type">GCDWebServerResponse</span>(redirect: url<span class="hljs-operator">!</span>, permanent: <span class="hljs-literal">false</span>)
+}
+</code></pre>
+<h3>Objective-C 代码示例</h3>
+<pre><code class="language-objc">[webServer addHandlerForMethod:<span class="hljs-string">@&quot;GET&quot;</span> path:<span class="hljs-string">@&quot;/&quot;</span> requestClass:[GCDWebServerRequest <span class="hljs-keyword">class</span>] processBlock:^GCDWebServerResponse * _Nullable(__kindof GCDWebServerRequest * _Nonnull request) {
+    <span class="hljs-built_in">NSURL</span> *url = [<span class="hljs-built_in">NSURL</span> URLWithString:<span class="hljs-string">@&quot;index.html&quot;</span> relativeToURL:request.URL];
+    <span class="hljs-keyword">return</span> [GCDWebServerResponse responseWithRedirect:url permanent:<span class="hljs-literal">NO</span>];
+}];
+</code></pre>
+<hr>
+<h2>六、实现 FORM 表单功能</h2>
+<h3>功能</h3>
+<p>GET 请求返回表单页面，POST 请求处理提交数据。</p>
+<h3>Swift 代码示例</h3>
+<pre><code class="language-swift"><span class="hljs-comment">// GET 请求返回表单</span>
+webServer.addHandler(forMethod: <span class="hljs-string">&quot;GET&quot;</span>, path: <span class="hljs-string">&quot;/&quot;</span>, request: <span class="hljs-type">GCDWebServerRequest</span>.<span class="hljs-keyword">self</span>) { request <span class="hljs-keyword">in</span>
+    <span class="hljs-keyword">let</span> html <span class="hljs-operator">=</span> <span class="hljs-string">&quot;&quot;&quot;
+    &lt;html&gt;&lt;body&gt;
+    &lt;form name=&quot;input&quot; action=&quot;/&quot; method=&quot;post&quot; enctype=&quot;application/x-www-form-urlencoded&quot;&gt;
+        用户名: &lt;input type=&quot;text&quot; name=&quot;username&quot;&gt;
+        &lt;input type=&quot;submit&quot; value=&quot;提交&quot;&gt;
+    &lt;/form&gt;
+    &lt;/body&gt;&lt;/html&gt;
+    &quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-type">GCDWebServerDataResponse</span>(html: html)
+}
+
+<span class="hljs-comment">// POST 请求处理表单数据</span>
+webServer.addHandler(forMethod: <span class="hljs-string">&quot;POST&quot;</span>, path: <span class="hljs-string">&quot;/&quot;</span>, request: <span class="hljs-type">GCDWebServerURLEncodedFormRequest</span>.<span class="hljs-keyword">self</span>) { request <span class="hljs-keyword">in</span>
+    <span class="hljs-keyword">let</span> formRequest <span class="hljs-operator">=</span> request <span class="hljs-keyword">as!</span> <span class="hljs-type">GCDWebServerURLEncodedFormRequest</span>
+    <span class="hljs-keyword">let</span> value <span class="hljs-operator">=</span> formRequest.arguments[<span class="hljs-string">&quot;username&quot;</span>] <span class="hljs-operator">??</span> <span class="hljs-string">&quot;&quot;</span>
+    <span class="hljs-keyword">let</span> html <span class="hljs-operator">=</span> <span class="hljs-string">&quot;&lt;html&gt;&lt;body&gt;<span class="hljs-subst">\(value)</span>&lt;/body&gt;&lt;/html&gt;&quot;</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-type">GCDWebServerDataResponse</span>(html: html)
+}
+</code></pre>
+<h3>Objective-C 代码示例</h3>
+<pre><code class="language-objc"><span class="hljs-comment">// GET 请求返回表单</span>
+[webServer addHandlerForMethod:<span class="hljs-string">@&quot;GET&quot;</span> path:<span class="hljs-string">@&quot;/&quot;</span> requestClass:[GCDWebServerRequest <span class="hljs-keyword">class</span>] processBlock:^GCDWebServerResponse * _Nullable(__kindof GCDWebServerRequest * _Nonnull request) {
+    <span class="hljs-built_in">NSString</span> *html = <span class="hljs-string">@&quot;&lt;html&gt;&lt;body&gt;&lt;form name=\&quot;input\&quot; action=\&quot;/\&quot; method=\&quot;post\&quot; enctype=\&quot;application/x-www-form-urlencoded\&quot;&gt;用户名: &lt;input type=\&quot;text\&quot; name=\&quot;username\&quot;&gt;&lt;input type=\&quot;submit\&quot; value=\&quot;提交\&quot;&gt;&lt;/form&gt;&lt;/body&gt;&lt;/html&gt;&quot;</span>;
+    <span class="hljs-keyword">return</span> [GCDWebServerDataResponse responseWithHTML:html];
+}];
+
+<span class="hljs-comment">// POST 请求处理表单数据</span>
+[webServer addHandlerForMethod:<span class="hljs-string">@&quot;POST&quot;</span> path:<span class="hljs-string">@&quot;/&quot;</span> requestClass:[GCDWebServerURLEncodedFormRequest <span class="hljs-keyword">class</span>] processBlock:^GCDWebServerResponse * _Nullable(__kindof GCDWebServerRequest * _Nonnull request) {
+    GCDWebServerURLEncodedFormRequest *formRequest = (GCDWebServerURLEncodedFormRequest *)request;
+    <span class="hljs-built_in">NSString</span> *value = [formRequest.arguments objectForKey:<span class="hljs-string">@&quot;username&quot;</span>];
+    <span class="hljs-built_in">NSString</span> *html = [<span class="hljs-built_in">NSString</span> stringWithFormat:<span class="hljs-string">@&quot;&lt;html&gt;&lt;body&gt;%@&lt;/body&gt;&lt;/html&gt;&quot;</span>, value];
+    <span class="hljs-keyword">return</span> [GCDWebServerDataResponse responseWithHTML:html];
+}];
+</code></pre>
+<hr>
+<h2>七、实现静态文件目录网站</h2>
+<h3>功能</h3>
+<p>将整个 Home 目录作为静态网站根目录，支持文件浏览和下载。</p>
+<h3>Swift 代码示例</h3>
+<pre><code class="language-swift">webServer.addGETHandler(forBasePath: <span class="hljs-string">&quot;/&quot;</span>, directoryPath: <span class="hljs-type">NSHomeDirectory</span>(), indexFilename: <span class="hljs-literal">nil</span>, cacheAge: <span class="hljs-number">3600</span>, allowRangeRequests: <span class="hljs-literal">true</span>)
+</code></pre>
+<h3>Objective-C 代码示例</h3>
+<pre><code class="language-objc">[webServer addGETHandlerForBasePath:<span class="hljs-string">@&quot;/&quot;</span> directoryPath:<span class="hljs-built_in">NSHomeDirectory</span>() indexFilename:<span class="hljs-literal">nil</span> cacheAge:<span class="hljs-number">3600</span> allowRangeRequests:<span class="hljs-literal">YES</span>];
+</code></pre>
+<h3>效果</h3>
+<p>访问 <code>http://localhost:8080</code> 显示沙盒目录结构，可浏览和下载文件。</p>
+<hr>
+<h2>八、实现动态网站</h2>
+<h3>功能</h3>
+<p>结合静态资源（CSS/JS/图片）和动态 HTML 模板，实现交互式网站。</p>
+<h3>项目结构</h3>
+<pre><code>Website/
+  ├── index.html
+  ├── default.css
+  ├── jquery.js
+  └── imgs/
+      ├── 1.png
+      ├── 2.png
+      ├── 3.png
+      └── 4.png
+</code></pre>
+<h3>HTML 模板（index.html）</h3>
+<pre><code class="language-html"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;UTF-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>hangge.com<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;default.css&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;text/css&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;jquery.js&quot;</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;utf-8&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+     $(<span class="hljs-variable language_">document</span>).<span class="hljs-title function_">ready</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params"></span>){
+       $(<span class="hljs-string">&quot;li&quot;</span>).<span class="hljs-title function_">click</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params"></span>){
+         <span class="hljs-keyword">var</span> data = $(<span class="hljs-variable language_">this</span>).<span class="hljs-title function_">attr</span>(<span class="hljs-string">&quot;data&quot;</span>);
+         $(<span class="hljs-string">&quot;#image1&quot;</span>).<span class="hljs-title function_">attr</span>(<span class="hljs-string">&quot;src&quot;</span>,<span class="hljs-string">&quot;imgs/&quot;</span>+data);
+       });
+     });
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+   <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;left&quot;</span>&gt;</span>
+     <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;title&quot;</span>&gt;</span>%var_title%<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+     <span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>%var_li%<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+   <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+   <span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;image1&quot;</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;imgs/1.png&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span>
+</code></pre>
+<h3>Swift 代码示例</h3>
+<pre><code class="language-swift"><span class="hljs-keyword">let</span> websitePath <span class="hljs-operator">=</span> <span class="hljs-type">Bundle</span>.main.path(forResource: <span class="hljs-string">&quot;Website&quot;</span>, ofType: <span class="hljs-literal">nil</span>)
+webServer.addGETHandler(forBasePath: <span class="hljs-string">&quot;/&quot;</span>, directoryPath: websitePath<span class="hljs-operator">!</span>, indexFilename: <span class="hljs-literal">nil</span>, cacheAge: <span class="hljs-number">3600</span>, allowRangeRequests: <span class="hljs-literal">true</span>)
+
+webServer.addHandler(forMethod: <span class="hljs-string">&quot;GET&quot;</span>, pathRegex: <span class="hljs-string">&quot;^/.*<span class="hljs-subst">\\</span>.html$&quot;</span>, request: <span class="hljs-type">GCDWebServerRequest</span>.<span class="hljs-keyword">self</span>) { request <span class="hljs-keyword">in</span>
+    <span class="hljs-keyword">let</span> var_li <span class="hljs-operator">=</span> <span class="hljs-string">&quot;&lt;li data=&#x27;1.png&#x27;&gt;图片1&lt;/li&gt;&lt;li data=&#x27;2.png&#x27;&gt;图片2&lt;/li&gt;&lt;li data=&#x27;3.png&#x27;&gt;图片3&lt;/li&gt;&lt;li data=&#x27;4.png&#x27;&gt;图片4&lt;/li&gt;&quot;</span>
+    <span class="hljs-keyword">let</span> variables <span class="hljs-operator">=</span> [<span class="hljs-string">&quot;var_title&quot;</span>: <span class="hljs-string">&quot;点击切换图片&quot;</span>, <span class="hljs-string">&quot;var_li&quot;</span>: var_li]
+    <span class="hljs-keyword">let</span> htmlTemplate <span class="hljs-operator">=</span> websitePath<span class="hljs-operator">!</span> <span class="hljs-operator">+</span> request.path
+    <span class="hljs-keyword">return</span> <span class="hljs-type">GCDWebServerDataResponse</span>(htmlTemplate: htmlTemplate, variables: variables)
+}
+</code></pre>
+<h3>Objective-C 代码示例</h3>
+<pre><code class="language-objc"><span class="hljs-built_in">NSString</span> *websitePath = [[<span class="hljs-built_in">NSBundle</span> mainBundle] pathForResource:<span class="hljs-string">@&quot;Website&quot;</span> ofType:<span class="hljs-literal">nil</span>];
+[webServer addGETHandlerForBasePath:<span class="hljs-string">@&quot;/&quot;</span> directoryPath:websitePath indexFilename:<span class="hljs-literal">nil</span> cacheAge:<span class="hljs-number">3600</span> allowRangeRequests:<span class="hljs-literal">YES</span>];
+
+[webServer addHandlerForMethod:<span class="hljs-string">@&quot;GET&quot;</span> pathRegex:<span class="hljs-string">@&quot;^/.*\\.html$&quot;</span> requestClass:[GCDWebServerRequest <span class="hljs-keyword">class</span>] processBlock:^GCDWebServerResponse * _Nullable(__kindof GCDWebServerRequest * _Nonnull request) {
+    <span class="hljs-built_in">NSString</span> *var_li = <span class="hljs-string">@&quot;&lt;li data=&#x27;1.png&#x27;&gt;图片1&lt;/li&gt;&lt;li data=&#x27;2.png&#x27;&gt;图片2&lt;/li&gt;&lt;li data=&#x27;3.png&#x27;&gt;图片3&lt;/li&gt;&lt;li data=&#x27;4.png&#x27;&gt;图片4&lt;/li&gt;&quot;</span>;
+    <span class="hljs-built_in">NSDictionary</span> *variables = @{<span class="hljs-string">@&quot;var_title&quot;</span>: <span class="hljs-string">@&quot;点击切换图片&quot;</span>, <span class="hljs-string">@&quot;var_li&quot;</span>: var_li};
+    <span class="hljs-built_in">NSString</span> *htmlTemplate = [websitePath stringByAppendingString:request.path];
+    <span class="hljs-keyword">return</span> [GCDWebServerDataResponse responseWithHTMLTemplate:htmlTemplate variables:variables];
+}];
+</code></pre>
+<h3>效果</h3>
+<p>访问 <code>http://localhost:8080</code> 显示动态页面，点击左侧列表切换右侧图片。</p>
+<hr>
+<h2>九、实现文件上传下载服务</h2>
+<h3>功能</h3>
+<p>通过 GCDWebUploader 提供 Web 界面的文件管理功能。</p>
+<h3>Swift 代码示例</h3>
+<pre><code class="language-swift"><span class="hljs-keyword">let</span> documentsPath <span class="hljs-operator">=</span> <span class="hljs-type">NSHomeDirectory</span>() <span class="hljs-operator">+</span> <span class="hljs-string">&quot;/Documents&quot;</span>
+<span class="hljs-keyword">let</span> webUploader <span class="hljs-operator">=</span> <span class="hljs-type">GCDWebUploader</span>(uploadDirectory: documentsPath)
+webUploader.start(withPort: <span class="hljs-number">8080</span>, bonjourName: <span class="hljs-string">&quot;Web Based Uploads&quot;</span>)
+</code></pre>
+<h3>Objective-C 代码示例</h3>
+<pre><code class="language-objc"><span class="hljs-built_in">NSString</span> *documentsPath = [<span class="hljs-built_in">NSHomeDirectory</span>() stringByAppendingPathComponent:<span class="hljs-string">@&quot;Documents&quot;</span>];
+GCDWebUploader *webUploader = [[GCDWebUploader alloc] initWithUploadDirectory:documentsPath];
+[webUploader startWithPort:<span class="hljs-number">8080</span> bonjourName:<span class="hljs-string">@&quot;Web Based Uploads&quot;</span>];
+</code></pre>
+<h3>效果</h3>
+<p>访问 <code>http://localhost:8080</code> 显示文件管理界面，支持上传、下载、删除、重命名等操作。</p>
+<hr>
+<h2>十、实现 WebDAV 服务器</h2>
+<h3>功能</h3>
+<p>通过 GCDWebDAVServer 提供 WebDAV 协议支持，允许专业客户端访问。</p>
+<h3>Swift 代码示例</h3>
+<pre><code class="language-swift"><span class="hljs-keyword">let</span> documentsPath <span class="hljs-operator">=</span> <span class="hljs-type">NSHomeDirectory</span>() <span class="hljs-operator">+</span> <span class="hljs-string">&quot;/Documents&quot;</span>
+<span class="hljs-keyword">let</span> webDAVServer <span class="hljs-operator">=</span> <span class="hljs-type">GCDWebDAVServer</span>(uploadDirectory: documentsPath)
+webDAVServer.start(withPort: <span class="hljs-number">8080</span>, bonjourName: <span class="hljs-string">&quot;WebDAV Server&quot;</span>)
+</code></pre>
+<h3>Objective-C 代码示例</h3>
+<pre><code class="language-objc"><span class="hljs-built_in">NSString</span> *documentsPath = [<span class="hljs-built_in">NSHomeDirectory</span>() stringByAppendingPathComponent:<span class="hljs-string">@&quot;Documents&quot;</span>];
+GCDWebDAVServer *webDAVServer = [[GCDWebDAVServer alloc] initWithUploadDirectory:documentsPath];
+[webDAVServer startWithPort:<span class="hljs-number">8080</span> bonjourName:<span class="hljs-string">@&quot;WebDAV Server&quot;</span>];
+</code></pre>
+<h3>效果</h3>
+<p>使用 Transmit、Cyberduck 等 WebDAV 客户端连接 <code>http://localhost:8080</code> 管理文件。</p>
+<hr>
+<h2>总结</h2>
+<p>GCDWebServer 是一个功能强大、易于使用的 iOS Web 服务器库，适用于以下场景：</p>
+<ol>
+<li><strong>无线文件传输</strong>：实现无线 U 盘、无线相册等功能</li>
+<li><strong>嵌入式 Web 服务</strong>：在 App 中集成轻量级 Web 服务</li>
+<li><strong>数据导入导出</strong>：通过浏览器或专业客户端管理文件</li>
+<li><strong>快速原型开发</strong>：快速搭建内部测试用的 Web 服务</li>
+</ol>
+<p>所有代码示例均包含 Swift 和 Objective-C 两个版本，方便不同语言背景的开发者使用。</p>
+<hr>
+<p><em>文档生成时间：2026-02-27</em></p>
+
+      <hr>
+      <div class="related-readings"><h2>知识库导航</h2><p><a href="/archives/#知识库">返回知识库文章列表</a> · <a href="/tags/">浏览全部标签</a></p></div>
+    </article>
+  </main>
+  <footer class="site-footer-new"><div class="footer-metrics"><span>访问 <strong data-metric-total>—</strong></span><span>运行 <strong data-metric-days>—</strong> 天</span></div><span><a href="/privacy/">隐私政策</a> · <a href="/contact/">联系</a></span><span>© 2026 TechNotes</span><span>Built with HTML &amp; CSS · No external runtime</span></footer>
+  <script src="/scripts/metrics.js"></script>
+</body>
+</html>

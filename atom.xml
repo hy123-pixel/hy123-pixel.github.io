@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://hy123-pixel.github.io</id>
-  <title>hy123-pixel · AI 技术札记</title>
-  <updated>2024-08-22T08:00:00Z</updated>
+  <title>TechNotes · AI 技术札记</title>
+  <updated>2026-08-31T07:44:27Z</updated>
   <link rel="alternate" href="https://hy123-pixel.github.io/" />
   <link rel="self" href="https://hy123-pixel.github.io/atom.xml" />
-  <subtitle>记录大模型、RAG、Prompt、Agent、MCP 与 Skill 实践。</subtitle>
+  <subtitle>记录 AI、Swift、前端、后端、iOS 与运维实践。</subtitle>
   <entry><title>从 0 开始理解大语言模型</title><id>https://hy123-pixel.github.io/ai-llm/</id><link href="https://hy123-pixel.github.io/ai-llm/" /><updated>2024-08-04T08:00:00Z</updated><summary>从 Token、Transformer 到推理，建立对 LLM 的完整认知。</summary></entry>
   <entry><title>RAG 不是魔法：检索增强生成的工程实践</title><id>https://hy123-pixel.github.io/ai-rag/</id><link href="https://hy123-pixel.github.io/ai-rag/" /><updated>2024-08-01T08:00:00Z</updated><summary>拆解一个可靠知识库问答系统的检索链路。</summary></entry>
   <entry><title>Prompt 工程：让模型稳定输出</title><id>https://hy123-pixel.github.io/ai-prompt/</id><link href="https://hy123-pixel.github.io/ai-prompt/" /><updated>2024-07-28T08:00:00Z</updated><summary>结构化提示词、少样本示例与输出约束。</summary></entry>
@@ -23,4 +23,19 @@
   <entry><title>AI 应用上线前：隐私、安全与治理清单</title><id>https://hy123-pixel.github.io/ai-governance/</id><link href="https://hy123-pixel.github.io/ai-governance/" /><updated>2024-08-12T08:00:00Z</updated><summary>把权限、数据、审核和回滚设计进 AI 产品的第一天。</summary></entry>
   <entry><title>主流 AI 模型怎么选：能力、价格与工作场景对比</title><id>https://hy123-pixel.github.io/ai-models/</id><link href="https://hy123-pixel.github.io/ai-models/" /><updated>2024-08-22T08:00:00Z</updated><summary>对比 GPT、Claude、Gemini、DeepSeek，找到适合自己工作的模型。</summary></entry>
   <entry><title>从小红书「开发者后门」看移动端调试体系：用了哪些服务、为了什么、能借鉴什么</title><id>https://hy123-pixel.github.io/xhs-debug-tool/</id><link href="https://hy123-pixel.github.io/xhs-debug-tool/" /><updated>2026-08-06T08:00:00Z</updated><summary>从知乎曝光的小红书隐藏开发者模式出发，拆解其调试/测试工具链用了哪些服务、各自目的，以及哪些思路值得在日常开发中复用。</summary></entry>
+  <entry><title>Nginx 综合指南</title><id>https://hy123-pixel.github.io/nginx-guide/</id><link href="https://hy123-pixel.github.io/nginx-guide/" /><updated>2026-08-31T07:44:27Z</updated><summary>8分钟带你深入浅出搞懂 Nginx，包含正向/反向代理、Master-Worker模式、高并发处理、配置详解等内容</summary></entry>
+  <entry><title>GCDWebServer 基础使用指南</title><id>https://hy123-pixel.github.io/gcdwebserver/</id><link href="https://hy123-pixel.github.io/gcdwebserver/" /><updated>2026-08-31T07:44:09Z</updated><summary>GCDWebServer 是 iOS/macOS 上的轻量级 HTTP 服务器库，支持 WebDAV、文件上传下载等丰富功能</summary></entry>
+  <entry><title>Swift 优秀的第三方库整理</title><id>https://hy123-pixel.github.io/swift-libraries/</id><link href="https://hy123-pixel.github.io/swift-libraries/" /><updated>2026-08-31T07:43:13Z</updated><summary>整理了 iOS/Swift 开发中常用和优秀的第三方库，涵盖网络、数据库、UI、动画、测试等多个领域，包含80+个库的详细介绍</summary></entry>
+  <entry><title>Python NumPy 数据分析指南</title><id>https://hy123-pixel.github.io/python-numpy/</id><link href="https://hy123-pixel.github.io/python-numpy/" /><updated>2026-02-27T08:14:25Z</updated><summary>NumPy 是 Python 科学计算的核心库，本指南介绍数组创建、索引、广播机制等核心功能</summary></entry>
+  <entry><title>SmartPush - iOS 推送测试工具</title><id>https://hy123-pixel.github.io/smartpush/</id><link href="https://hy123-pixel.github.io/smartpush/" /><updated>2026-02-27T02:19:46Z</updated><summary>SmartPush 是一款 iOS 苹果推送测试程序，支持导入证书、自定义 Device Token、配置 Payload、选择推送环境等功能。</summary></entry>
+  <entry><title>iOS 无用图片资源清理工具 - LSUnusedResources</title><id>https://hy123-pixel.github.io/lsunusedresources/</id><link href="https://hy123-pixel.github.io/lsunusedresources/" /><updated>2026-02-27T02:19:46Z</updated><summary>LSUnusedResources 是一款专为 iOS 开发者设计的图片资源清理工具，能够帮助开发者快速识别和删除 Xcode 项目中未被使用的图片资源。</summary></entry>
+  <entry><title>iOS 开发者模式详解</title><id>https://hy123-pixel.github.io/ios-developer-mode/</id><link href="https://hy123-pixel.github.io/ios-developer-mode/" /><updated>2026-02-27T02:19:46Z</updated><summary>详细介绍 iPhone 开发者模式下的各项功能，包括配对设备管理、日志记录、UI自动化、网络设置等 13 项功能。</summary></entry>
+  <entry><title>RESTful API 设计规范</title><id>https://hy123-pixel.github.io/restful-api/</id><link href="https://hy123-pixel.github.io/restful-api/" /><updated>2026-02-25T10:54:19Z</updated><summary>RESTful API 是目前最流行的 API 设计风格。本文详细介绍 REST 的设计原则、最佳实践。</summary></entry>
+  <entry><title>Vite 构建工具深入理解</title><id>https://hy123-pixel.github.io/vite/</id><link href="https://hy123-pixel.github.io/vite/" /><updated>2026-02-25T10:54:19Z</updated><summary>Vite 是下一代前端构建工具，凭借极快的开发服务器启动速度和 HMR，已成为 Vue3 项目的默认构建工具。</summary></entry>
+  <entry><title>前端性能优化实践指南</title><id>https://hy123-pixel.github.io/frontend-performance/</id><link href="https://hy123-pixel.github.io/frontend-performance/" /><updated>2026-02-25T10:54:19Z</updated><summary>前端性能优化是提升用户体验的关键。本文从网络、渲染、代码等多个维度分享实用的性能优化技巧。</summary></entry>
+  <entry><title>MyBatis Plus 框架详解</title><id>https://hy123-pixel.github.io/mybatis-plus/</id><link href="https://hy123-pixel.github.io/mybatis-plus/" /><updated>2026-02-25T10:54:19Z</updated><summary>MyBatis Plus 是 MyBatis 的增强工具，极大简化了数据库操作。</summary></entry>
+  <entry><title>Docker 容器化最佳实践</title><id>https://hy123-pixel.github.io/docker-best-practices/</id><link href="https://hy123-pixel.github.io/docker-best-practices/" /><updated>2026-02-25T10:54:19Z</updated><summary>Docker 已经成为现代应用部署的标准工具。本文分享 Docker 容器化的最佳实践。</summary></entry>
+  <entry><title>TypeScript 高级类型系统</title><id>https://hy123-pixel.github.io/typescript-advanced-types/</id><link href="https://hy123-pixel.github.io/typescript-advanced-types/" /><updated>2026-02-25T10:54:19Z</updated><summary>TypeScript 的类型系统非常强大，掌握高级类型可以大大提升代码质量。</summary></entry>
+  <entry><title>Spring Boot 3.0 新特性详解</title><id>https://hy123-pixel.github.io/spring-boot-3/</id><link href="https://hy123-pixel.github.io/spring-boot-3/" /><updated>2026-02-25T10:54:19Z</updated><summary>Spring Boot 3.0 带来了诸多重要更新，包括对 JDK 17 的支持、原生镜像支持等。</summary></entry>
+  <entry><title>Vue3 Composition API 深度解析</title><id>https://hy123-pixel.github.io/vue3-composition-api/</id><link href="https://hy123-pixel.github.io/vue3-composition-api/" /><updated>2026-02-25T10:54:19Z</updated><summary>Vue3 Composition API 是 Vue3 最核心的特性之一，它提供了更灵活的代码组织方式。</summary></entry>
 </feed>
