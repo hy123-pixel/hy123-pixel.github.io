@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从 Energy Impact、Instruments 到代码、CPU、定位与后台任务，建立 iOS 耗电检测和优化的完整检查路径。">
+  <title>iOS 耗电量检测与优化 · 知识库 · TechNotes</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/branding/technotes-favicon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/branding/technotes-favicon-64.png">
+  <link rel="apple-touch-icon" href="/assets/branding/technotes-apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5660839943345122" crossorigin="anonymous"></script>
+</head>
+<body class="element-theme">
+  <header class="el-header site-header"><div class="site-header-inner"><a class="brand" href="/"><img class="brand-logo" src="/assets/branding/technotes-logo-icon.png" alt="TechNotes"><span class="brand-copy"><span class="brand-name">TechNotes</span><span class="brand-subtitle">Knowledge Base</span></span></a><nav class="el-menu site-menu" aria-label="主导航"><a href="/">首页</a><a class="is-active" href="/archives/">文章</a><a href="/tags/">标签</a><a href="/links/">导航</a><a href="/tools/">工具</a><a href="/software/">资源推荐</a><a href="/libs/">开发库指南</a><a href="/about/">关于</a></nav><a class="el-button el-button--text header-rss" href="/atom.xml">RSS</a></div></header>
+  <main class="el-main article-shell"><article class="el-card article-card"><div class="article-cover"><img class="cover-img" src="/assets/covers/cover-ios-energy.svg" alt="iOS 耗电量检测与优化 封面"></div><div class="post-topline"><span class="el-tag el-tag--primary">iOS 性能</span><time>2026-02-27 · 约 10 分钟</time></div><h1>iOS 耗电量检测与优化</h1><p class="article-lead">从 Energy Impact、Instruments 到代码、CPU、定位与后台任务，建立 iOS 耗电检测和优化的完整检查路径。</p><div class="notes-content">
+<blockquote>
+<p>最后编辑时间：2017年12月6日</p>
+</blockquote>
+<h2>简介</h2>
+<p>本文介绍如何检测和优化 iOS 应用的耗电量，帮助开发者提升应用性能和用户体验。</p>
+<hr>
+<h2>一、耗电量检测</h2>
+<h3>1. 系统设置查看</h3>
+<p>进入手机 <strong>“设置”</strong> → <strong>“电池”</strong>，可以直观查看各应用的耗电情况。</p>
+<h3>2. Xcode Energy Impact 工具</h3>
+<p>使用真机运行项目，通过 Xcode 的 <strong>Debug Navigator</strong>（<code>Command + 6</code>）点击 <strong>“Energy Impact”</strong> 查看。</p>
+<h4>能耗指标说明</h4>
+<table>
+<thead>
+<tr>
+<th>颜色</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🟦 蓝色</td>
+<td>合理</td>
+</tr>
+<tr>
+<td>🟨 黄色</td>
+<td>较耗电</td>
+</tr>
+<tr>
+<td>🟥 红色</td>
+<td>轻度使用即严重耗电</td>
+</tr>
+</tbody>
+</table>
+<h4>指标详解</h4>
+<ul>
+<li><strong>Utilization</strong>：瞬时耗电情况</li>
+<li><strong>Average</strong>：平均耗电情况</li>
+<li><strong>Energy Impact</strong>：
+<ul>
+<li><em>Cost（蓝色）</em>：运行代码所需电量</li>
+<li><em>Overhead（红色）</em>：系统资源开销（如 CPU 唤起、网络模块、定位等）</li>
+</ul>
+</li>
+</ul>
+<h4>五大耗电因素</h4>
+<table>
+<thead>
+<tr>
+<th>因素</th>
+<th>说明</th>
+<th>优化建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CPU</strong></td>
+<td>使用率超 20% 会快速耗电</td>
+<td>高效使用并快速响应用户输入</td>
+</tr>
+<tr>
+<td><strong>Network</strong></td>
+<td>频繁唤起无线电模块</td>
+<td>分批进行网络请求</td>
+</tr>
+<tr>
+<td><strong>Location</strong></td>
+<td>精确定位</td>
+<td>按需使用</td>
+</tr>
+<tr>
+<td><strong>GPU</strong></td>
+<td>过度使用导致交互卡顿</td>
+<td>避免过度使用</td>
+</tr>
+<tr>
+<td><strong>Background</strong></td>
+<td>后台操作</td>
+<td>进入后台后立即减少操作，使用延迟 API</td>
+</tr>
+</tbody>
+</table>
+<h3>3. Instruments 的 Energy Log</h3>
+<h4>操作步骤</h4>
+<ol>
+<li>手机设置 → <strong>“开发者”</strong> → <strong>“Logging”</strong> → 勾选 <strong>“Energy”</strong> → <strong>“Start Recording”</strong></li>
+<li>运行 App 3-5 分钟 → 返回设置停止录制</li>
+<li>连接 Xcode → 打开 Instruments 的 <strong>“Energy Log”</strong> → 导入设备日志</li>
+</ol>
+<h4>日志分析</h4>
+<ul>
+<li><strong>Energy Usage Level</strong>（0-20）：值越大越耗电</li>
+<li><strong>CPU Activity</strong>：显示 CPU 各类活动详情</li>
+</ul>
+<hr>
+<h2>二、耗电量优化</h2>
+<h3>1. 代码层面优化</h3>
+<h4>日期格式化优化</h4>
+<p>缓存常用的 <code>NSDateFormatter</code> 格式，避免重复创建。</p>
+<pre><code class="language-objc">static NSDateFormatter *cachedDateFormatter = nil;
+
++ (NSDateFormatter *)cachedDateFormatter {
+    if (!cachedDateFormatter) {
+        cachedDateFormatter = [[NSDateFormatter alloc] init];
+        [cachedDateFormatter setDateFormat:@&quot;YYYY-MM-dd HH:mm:ss&quot;];
+    }
+    return cachedDateFormatter;
+}
+</code></pre>
+<h4>减少界面刷新</h4>
+<ul>
+<li>优先刷新单个 Cell，避免全表 <code>reloadData</code></li>
+<li>使用 <code>reloadRowsAtIndexPaths</code> 或 <code>reloadSections</code></li>
+</ul>
+<h4>选择合适的集合类型</h4>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NSArray</code></td>
+<td>按索引查找快，增删慢</td>
+</tr>
+<tr>
+<td><code>NSDictionary</code></td>
+<td>按键查找快</td>
+</tr>
+<tr>
+<td><code>NSSet</code></td>
+<td>无序，增删查均快</td>
+</tr>
+</tbody>
+</table>
+<h4>避免实时圆角计算</h4>
+<ul>
+<li>预渲染圆角图片替代 <code>maskToBounds</code>/<code>clipToBounds</code></li>
+<li>使用 <code>CALayer</code> 的 <code>cornerRadius</code> 属性</li>
+</ul>
+<pre><code class="language-objc">view.layer.cornerRadius = 8;
+view.layer.masksToBounds = YES;
+</code></pre>
+<h4>懒加载与重用</h4>
+<ul>
+<li>按需创建子视图</li>
+<li>复用类似 <code>UITableView</code> 的机制</li>
+</ul>
+<h4>图片处理</h4>
+<ul>
+<li>图片尺寸与 <code>UIImageView</code> 匹配，避免缩放开销</li>
+<li>预渲染图片或使用 <code>CALayer</code>/<code>CoreGraphics</code> 绘制</li>
+<li>使用 <code>SDWebImage</code> 等图片加载库缓存图片</li>
+</ul>
+<pre><code class="language-objc">// 优化：按需加载合适尺寸的图片
+UIImage *resizedImage = [originalImage resizableImageWithCapInsets:edgeInsets resizingMode:UIImageResizingModeStretch];
+</code></pre>
+<h4>缓存策略</h4>
+<ul>
+<li>缓存网络响应（如图片）</li>
+<li>缓存复杂计算结果（如行高）</li>
+</ul>
+<pre><code class="language-objc">// 示例：缓存行高计算结果
+NSMutableDictionary *heightCache = @{};
+CGFloat rowHeight = [heightCache[@(indexPath.row)] floatValue];
+if (rowHeight == 0) {
+    rowHeight = [self calculateHeightForRowAtIndexPath:indexPath];
+    heightCache[@(indexPath.row)] = @(rowHeight);
+}
+</code></pre>
+<h4>减少透明度</h4>
+<ul>
+<li>避免不必要的透明层混合计算</li>
+<li>设置 <code>opaque = YES</code> 减少混合开销</li>
+</ul>
+<pre><code class="language-objc">view.opaque = YES;
+view.backgroundColor = [UIColor whiteColor];
+</code></pre>
+<h4>使用 ARC</h4>
+<ul>
+<li>合理管理内存</li>
+<li>重写 <code>dealloc</code> 释放资源</li>
+</ul>
+<pre><code class="language-objc">- (void)dealloc {
+    // 清理资源
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
+</code></pre>
+<h4>减少 XIB/Storyboard 使用</h4>
+<ul>
+<li>优先用代码布局</li>
+<li>XIB 加载开销较大</li>
+</ul>
+<h3>2. CPU 层面优化</h3>
+<h4>Timer 间隔</h4>
+<ul>
+<li>按需设置，不宜过短</li>
+<li>避免高频触发</li>
+</ul>
+<pre><code class="language-objc">// 优化：合理的 Timer 间隔
+NSTimer *timer = [NSTimer scheduledTimerWithTimeInterval:1.0 repeats:YES block:^(NSTimer * _Nonnull timer) {
+    // 执行任务
+}];
+</code></pre>
+<h4>线程管理</h4>
+<ul>
+<li>避免阻塞主线程</li>
+<li>控制线程数量，避免创建过多线程</li>
+<li>使用 <code>NSOperationQueue</code> 或 <code>GCD</code> 管理并发</li>
+</ul>
+<pre><code class="language-objc">// 示例：后台队列处理耗时任务
+dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+    // 耗时操作
+    dispatch_async(dispatch_get_main_queue(), ^{
+        // 更新 UI
+    });
+});
+</code></pre>
+<h4>算法优化</h4>
+<ul>
+<li>减少循环次数</li>
+<li>使用高效的数据结构和算法</li>
+<li>避免嵌套循环</li>
+</ul>
+<h4>定位/蓝牙</h4>
+<ul>
+<li>按需启用</li>
+<li>及时关闭或降低频率</li>
+</ul>
+<pre><code class="language-objc">// 示例：按需开启定位
+[locationManager startUpdatingLocation];
+// 使用完毕后及时关闭
+[locationManager stopUpdatingLocation];
+</code></pre>
+<hr>
+<h2>三、最佳实践</h2>
+<h3>1. 使用后台任务 API</h3>
+<pre><code class="language-objc">// 使用 beginBackgroundTaskWithExpirationHandler 确保后台任务完成
+__block UIBackgroundTaskIdentifier task = [application beginBackgroundTaskWithExpirationHandler:^{
+    [application endBackgroundTask:task];
+    task = UIBackgroundTaskInvalid;
+}];
+</code></pre>
+<h3>2. 使用 NSURLSession 批量网络请求</h3>
+<pre><code class="language-objc">NSURLSessionConfiguration *config = [NSURLSessionConfiguration defaultSessionConfiguration];
+config.discretionary = YES; // 允许系统优化网络请求时机
+</code></pre>
+<h3>3. 使用 Core Motion 的低功耗模式</h3>
+<pre><code class="language-objc">CMMotionActivityManager *activityManager = [[CMMotionActivityManager alloc] init];
+// 使用低功耗的活动识别
+[activityManager startActivityUpdatesToQueue:[NSOperationQueue mainQueue] withHandler:^(CMMotionActivity *activity) {
+    // 处理活动数据
+}];
+</code></pre>
+<hr>
+<h2>四、总结</h2>
+<table>
+<thead>
+<tr>
+<th>优化方向</th>
+<th>关键点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>降低使用率，避免长时间运行</td>
+</tr>
+<tr>
+<td>网络</td>
+<td>批量请求，减少唤醒</td>
+</tr>
+<tr>
+<td>定位</td>
+<td>按需使用，降低频率</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>避免过度渲染</td>
+</tr>
+<tr>
+<td>后台</td>
+<td>快速减少操作，使用延迟 API</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>来源</h2>
+<ul>
+<li>原文链接：<a href="https://www.jianshu.com/p/4555704f9696" target="_blank" rel="noopener noreferrer">iOS 耗电量检测与优化 - 简书</a></li>
+</ul>
+
+</div><div class="related-readings"><h2>知识库导航</h2><p><a href="/archives/#知识库">返回知识库文章列表</a> · <a href="/tags/">浏览全部标签</a></p></div></article></main>
+  <footer class="site-footer-new"><div class="footer-metrics"><span>访问 <strong data-metric-total>—</strong></span><span>运行 <strong data-metric-days>—</strong> 天</span></div><span><a href="/privacy/">隐私政策</a> · <a href="/contact/">联系</a></span><span>© 2026 TechNotes</span><span>Built with HTML &amp; CSS · No external runtime</span></footer>
+  <script src="/scripts/metrics.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6b65c9"/><stop offset="1" stop-color="#c56d87"/></linearGradient><radialGradient id="glow" cx=".72" cy=".18" r=".78"><stop stop-color="#fff" stop-opacity=".23"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  <rect width="800" height="420" fill="url(#bg)"/><rect width="800" height="420" fill="url(#glow)"/><circle cx="112" cy="72" r="146" fill="#fff" opacity=".07"/><circle cx="710" cy="380" r="172" fill="#fff" opacity=".06"/>
+  <g transform="translate(400 184)" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".94"><path d="M-106-72h140l72 72v122a20 20 0 0 1-20 20h-192a20 20 0 0 1-20-20V-52a20 20 0 0 1 20-20z"/><path d="M34-72V0h72M-65 47l28 28 58-64M36 68h45"/></g>
+  <text x="400" y="390" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#fff" opacity=".85" letter-spacing="4">XCODE · BUILD QUALITY</text>
+</svg>

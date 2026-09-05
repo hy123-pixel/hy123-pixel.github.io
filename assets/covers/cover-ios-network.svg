@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3575b9"/><stop offset="1" stop-color="#5d4ca4"/></linearGradient><radialGradient id="glow" cx=".24" cy=".16" r=".85"><stop stop-color="#fff" stop-opacity=".24"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  <rect width="800" height="420" fill="url(#bg)"/><rect width="800" height="420" fill="url(#glow)"/><circle cx="690" cy="72" r="150" fill="#fff" opacity=".07"/><circle cx="108" cy="382" r="172" fill="#fff" opacity=".06"/>
+  <g transform="translate(400 184)" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".94"><rect x="-118" y="-68" width="236" height="148" rx="20"/><path d="M-72 23h144M-45-16h90M-28-43h56"/><path d="M-144 99c34-28 67-42 100-42M144 99C110 71 77 57 44 57" opacity=".72"/></g>
+  <text x="400" y="390" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#fff" opacity=".85" letter-spacing="4">iOS · NETWORK DEBUGGING</text>
+</svg>

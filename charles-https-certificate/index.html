@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从电脑端 SSL Proxying 到 iOS / Android 安装与信任证书，完整梳理 Charles HTTPS 抓包配置与排障步骤。">
+  <title>Charles 安装和配置 HTTPS 证书 · 知识库 · TechNotes</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/branding/technotes-favicon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/branding/technotes-favicon-64.png">
+  <link rel="apple-touch-icon" href="/assets/branding/technotes-apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5660839943345122" crossorigin="anonymous"></script>
+</head>
+<body class="element-theme">
+  <header class="el-header site-header"><div class="site-header-inner"><a class="brand" href="/"><img class="brand-logo" src="/assets/branding/technotes-logo-icon.png" alt="TechNotes"><span class="brand-copy"><span class="brand-name">TechNotes</span><span class="brand-subtitle">Knowledge Base</span></span></a><nav class="el-menu site-menu" aria-label="主导航"><a href="/">首页</a><a class="is-active" href="/archives/">文章</a><a href="/tags/">标签</a><a href="/links/">导航</a><a href="/tools/">工具</a><a href="/software/">资源推荐</a><a href="/libs/">开发库指南</a><a href="/about/">关于</a></nav><a class="el-button el-button--text header-rss" href="/atom.xml">RSS</a></div></header>
+  <main class="el-main article-shell"><article class="el-card article-card"><div class="article-cover"><img class="cover-img" src="/assets/covers/cover-ios-network.svg" alt="Charles 安装和配置 HTTPS 证书 封面"></div><div class="post-topline"><span class="el-tag el-tag--primary">iOS 调试</span><time>2026-02-27 · 约 5 分钟</time></div><h1>Charles 安装和配置 HTTPS 证书</h1><p class="article-lead">从电脑端 SSL Proxying 到 iOS / Android 安装与信任证书，完整梳理 Charles HTTPS 抓包配置与排障步骤。</p><div class="notes-content">
+<blockquote>
+<p>Charles 是一款常用的 HTTP 代理工具，可以用来抓包、调试网络请求。</p>
+</blockquote>
+<hr>
+<h2>1. 安装说明</h2>
+<p>Charles 可以直接从官网下载。</p>
+<p><strong>官网地址：</strong> <a href="https://www.charlesproxy.com/" target="_blank" rel="noopener noreferrer">www.charlesproxy.com</a></p>
+<hr>
+<h2>2. 配置 Charles</h2>
+<h3>2.1 SSL Proxying Settings</h3>
+<ol>
+<li>找到 <code>Proxy</code> -&gt; <code>SSL Proxying Settings</code></li>
+<li>点击 <code>Add</code></li>
+<li><code>Host</code> 填写 <code>*</code>（所有主机）</li>
+<li><code>Port</code> 填写 <code>*</code> 或 <code>443</code>（HTTPS 默认端口）</li>
+</ol>
+<h3>2.2 Proxy Settings</h3>
+<ol>
+<li>找到 <code>Proxy</code> -&gt; <code>Proxy Settings</code></li>
+<li><code>Port</code> 设置为 <code>8888</code>（默认端口）</li>
+<li>勾选相应的选项（根据需要）</li>
+</ol>
+<hr>
+<h2>3. 手机配置代理</h2>
+<ol>
+<li>
+<p><strong>连接 WiFi</strong></p>
+<ul>
+<li>手机连接与电脑相同的 WiFi</li>
+</ul>
+</li>
+<li>
+<p><strong>配置代理</strong></p>
+<ul>
+<li>在 WiFi 设置中找到当前连接的网络</li>
+<li>选择 <strong>手动</strong> 配置代理</li>
+<li>服务器填写电脑的 IP 地址（可在电脑终端通过 <code>ifconfig</code> 或 <code>ipconfig</code> 查看）</li>
+<li>端口填写 <code>8888</code></li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2>4. 配置 HTTPS 证书</h2>
+<h3>4.1 安装电脑证书</h3>
+<ol>
+<li>
+<p><strong>下载证书</strong></p>
+<ul>
+<li>选择 <code>Help</code> -&gt; <code>SSL Proxying</code> -&gt; <code>Install Charles Root Certificate</code></li>
+</ul>
+</li>
+<li>
+<p><strong>配置信任</strong></p>
+<ul>
+<li>打开 <strong>钥匙串访问</strong>（macOS）</li>
+<li>找到证书 <code>Charles Proxy CA</code></li>
+<li>双击证书，展开 <strong>信任</strong> 设置</li>
+<li>在所有选项中选择 <strong>始终信任</strong></li>
+<li>关闭窗口，输入管理员密码确认</li>
+</ul>
+</li>
+</ol>
+<h3>4.2 安装手机证书</h3>
+<h4>iOS 设备</h4>
+<ol>
+<li>
+<p><strong>下载证书</strong></p>
+<ul>
+<li>选择 <code>Help</code> -&gt; <code>SSL Proxying</code> -&gt; <code>Install Charles Root Certificate on a Mobile Device</code></li>
+<li>在手机浏览器中输入 <code>chls.pro/ssl</code> 下载证书</li>
+</ul>
+</li>
+<li>
+<p><strong>安装证书</strong></p>
+<ul>
+<li>打开 <strong>设置</strong> -&gt; <strong>通用</strong> -&gt; <strong>描述文件与设备管理</strong></li>
+<li>找到 Charles 证书并点击安装</li>
+</ul>
+</li>
+<li>
+<p><strong>信任证书</strong></p>
+<ul>
+<li>打开 <strong>设置</strong> -&gt; <strong>通用</strong> -&gt; <strong>关于手机</strong> -&gt; <strong>证书信任设置</strong></li>
+<li>找到 <code>Charles Proxy CA</code> 并启用 <strong>完全信任</strong></li>
+</ul>
+</li>
+</ol>
+<h4>Android 设备</h4>
+<ol>
+<li>
+<p><strong>下载证书</strong></p>
+<ul>
+<li>在手机浏览器中输入 <code>chls.pro/ssl</code> 下载证书</li>
+</ul>
+</li>
+<li>
+<p><strong>安装证书</strong></p>
+<ul>
+<li>打开 <strong>设置</strong> -&gt; <strong>安全</strong> -&gt; <strong>安装证书</strong> -&gt; <strong>CA 证书</strong></li>
+<li>选择下载的证书文件并安装</li>
+</ul>
+</li>
+<li>
+<p><strong>信任证书</strong></p>
+<ul>
+<li>部分 Android 版本需要手动配置信任</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2>5. 验证配置</h2>
+<ol>
+<li>确保 Charles 已启动</li>
+<li>手机浏览器访问任意 HTTPS 网站</li>
+<li>Charles 中应能看到明文的 HTTPS 请求和响应</li>
+</ol>
+<hr>
+<h2>常见问题</h2>
+<h3>Q1: 手机无法连接 Charles</h3>
+<p><strong>解决方案：</strong></p>
+<ul>
+<li>确认手机和电脑在同一 WiFi</li>
+<li>检查防火墙是否允许 8888 端口</li>
+<li>确认代理地址和端口配置正确</li>
+</ul>
+<h3>Q2: HTTPS 请求显示乱码</h3>
+<p><strong>解决方案：</strong></p>
+<ul>
+<li>确认证书已正确安装并信任</li>
+<li>检查 SSL Proxying Settings 配置是否正确</li>
+<li>重启 Charles 和手机</li>
+</ul>
+<h3>Q3: Android 7.0+ 无法抓包</h3>
+<p><strong>解决方案：</strong></p>
+<ul>
+<li>Android 7.0+ 默认不信任用户安装的 CA 证书</li>
+<li>需要在应用中配置 <code>network_security_config.xml</code></li>
+</ul>
+<pre><code class="language-xml">&lt;network-security-config&gt;
+    &lt;base-config cleartextTrafficPermitted=&quot;true&quot;&gt;
+        &lt;trust-anchors&gt;
+            &lt;certificates src=&quot;system&quot; /&gt;
+            &lt;certificates src=&quot;user&quot; /&gt;
+        &lt;/trust-anchors&gt;
+    &lt;/base-config&gt;
+&lt;/network-security-config&gt;
+</code></pre>
+<hr>
+<h2>参考资料</h2>
+<ul>
+<li><a href="https://www.charlesproxy.com/documentation/" target="_blank" rel="noopener noreferrer">Charles 官方文档</a></li>
+<li><a href="https://juejin.im/post/6844903733478817800" target="_blank" rel="noopener noreferrer">juejin.im/post/6844903733478817800</a></li>
+</ul>
+<hr>
+<h2>来源</h2>
+<ul>
+<li>原文链接：<a href="https://www.jianshu.com/p/6aa52610c11f" target="_blank" rel="noopener noreferrer">Charles 安装和配置 HTTPS 证书 - 简书</a></li>
+</ul>
+
+</div><div class="related-readings"><h2>知识库导航</h2><p><a href="/archives/#知识库">返回知识库文章列表</a> · <a href="/tags/">浏览全部标签</a></p></div></article></main>
+  <footer class="site-footer-new"><div class="footer-metrics"><span>访问 <strong data-metric-total>—</strong></span><span>运行 <strong data-metric-days>—</strong> 天</span></div><span><a href="/privacy/">隐私政策</a> · <a href="/contact/">联系</a></span><span>© 2026 TechNotes</span><span>Built with HTML &amp; CSS · No external runtime</span></footer>
+  <script src="/scripts/metrics.js"></script>
+</body>
+</html>

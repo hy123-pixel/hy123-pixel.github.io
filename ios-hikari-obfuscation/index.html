@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="整理 iOS 马甲包、逆向基础、代码与编译混淆的实践边界，并明确 App Store 审核与维护风险。">
+  <title>iOS 马甲包、代码混淆、编译混淆实践 · 知识库 · TechNotes</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/branding/technotes-favicon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/branding/technotes-favicon-64.png">
+  <link rel="apple-touch-icon" href="/assets/branding/technotes-apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5660839943345122" crossorigin="anonymous"></script>
+</head>
+<body class="element-theme">
+  <header class="el-header site-header"><div class="site-header-inner"><a class="brand" href="/"><img class="brand-logo" src="/assets/branding/technotes-logo-icon.png" alt="TechNotes"><span class="brand-copy"><span class="brand-name">TechNotes</span><span class="brand-subtitle">Knowledge Base</span></span></a><nav class="el-menu site-menu" aria-label="主导航"><a href="/">首页</a><a class="is-active" href="/archives/">文章</a><a href="/tags/">标签</a><a href="/links/">导航</a><a href="/tools/">工具</a><a href="/software/">资源推荐</a><a href="/libs/">开发库指南</a><a href="/about/">关于</a></nav><a class="el-button el-button--text header-rss" href="/atom.xml">RSS</a></div></header>
+  <main class="el-main article-shell"><article class="el-card article-card"><div class="article-cover"><img class="cover-img" src="/assets/covers/cover-ios-security.svg" alt="iOS 马甲包、代码混淆、编译混淆实践 封面"></div><div class="post-topline"><span class="el-tag el-tag--primary">iOS 安全</span><time>2026-02-27 · 约 3 分钟</time></div><h1>iOS 马甲包、代码混淆、编译混淆实践</h1><p class="article-lead">整理 iOS 马甲包、逆向基础、代码与编译混淆的实践边界，并明确 App Store 审核与维护风险。</p><div class="notes-content">
+<p>原文链接：<a href="https://vincents.cn/2018/10/24/ios-hikari/" target="_blank" rel="noopener noreferrer">https://vincents.cn/2018/10/24/ios-hikari/</a></p>
+<h2>一、马甲包</h2>
+<h3>1.1 定义</h3>
+<p>利用 App Store 规则漏洞，通过技术手段多次上架同一款产品的包，与主包功能基本一致。</p>
+<h3>1.2 价值</h3>
+<ul>
+<li><strong>AB 测试</strong>：测试不同版本的用户反馈</li>
+<li><strong>导流</strong>：通过多个包获取更多用户</li>
+<li><strong>增加关键词覆盖</strong>：每个包可以设置不同的关键词</li>
+<li><strong>刷榜</strong>：提升应用排名</li>
+</ul>
+<h3>1.3 注意事项</h3>
+<ul>
+<li>修改二进制文件（图标、包名等）</li>
+<li>UI/功能差异化，避免被判定为重复包</li>
+</ul>
+<h3>1.4 实践工具</h3>
+<p><strong>KLGenerateSpamCode</strong></p>
+<ul>
+<li>修改工程名、类前缀</li>
+<li>生成垃圾代码</li>
+<li>批量处理多个马甲包</li>
+</ul>
+<p><strong>图片优化</strong></p>
+<ul>
+<li>使用 ImageOptim 压缩图片</li>
+<li>使用 ImageMagick 修改图片哈希值，避免被判定为重复资源</li>
+</ul>
+<h2>二、逆向基础与混淆必要性</h2>
+<h3>2.1 Mach-O 文件格式</h3>
+<p>iOS 可执行文件的核心格式，包含：</p>
+<ul>
+<li>头部（Header）</li>
+<li>加载命令（Load Commands）</li>
+<li>数据段（Data Segments）</li>
+</ul>
+<h3>2.2 逆向工具</h3>
+<ul>
+<li><strong>class-dump</strong>：导出类和方法信息</li>
+<li><strong>Hopper</strong>：反汇编和反编译工具</li>
+</ul>
+<h3>2.3 混淆目的</h3>
+<p>防止核心代码逻辑被逆向分析，提高破解难度。</p>
+<h2>三、代码混淆</h2>
+<h3>3.1 混淆方法</h3>
+<p>通过 shell 脚本（如 HSKConfuse）实现：</p>
+<ul>
+<li>替换方法名</li>
+<li>替换字符串</li>
+<li>生成混淆头文件</li>
+</ul>
+<h3>3.2 混淆效果</h3>
+<p>混淆后的二进制文件在逆向工具中无法直接读取原方法名，提高分析难度。</p>
+<h3>3.3 风险提示</h3>
+<p>过度混淆可能导致 App Store 审核被拒，需要平衡安全性和合规性。</p>
+<h2>四、编译混淆</h2>
+<h3>4.1 混淆工具</h3>
+<p><strong>Hikari</strong></p>
+<ul>
+<li>基于 Obfuscator-LLVM 开发</li>
+<li>通过修改编译流程混淆代码逻辑</li>
+</ul>
+<h3>4.2 使用步骤</h3>
+<ol>
+<li>切换编译工具链为 Hikari 提供的 LLVM</li>
+<li>在代码中添加混淆标记</li>
+<li>编译混淆后的二进制文件</li>
+</ol>
+<h3>4.3 混淆标记</h3>
+<ul>
+<li><strong>控制流平坦化</strong>：使代码逻辑难以理解</li>
+<li><strong>字符串加密</strong>：加密敏感字符串</li>
+<li><strong>指令替换</strong>：替换为等效指令</li>
+</ul>
+<h3>4.4 限制说明</h3>
+<p>Xcode 10 后，非官方工具链编译的包可能被拒绝上架。需要关注苹果政策变化。</p>
+<h2>五、总结</h2>
+<p>混淆技术是提升应用安全性的重要手段，但需要注意：</p>
+<ol>
+<li><strong>平衡开发成本与安全需求</strong>：混淆会增加开发和维护成本</li>
+<li><strong>避免过度混淆</strong>：可能导致审核被拒或影响性能</li>
+<li><strong>关注政策变化</strong>：App Store 政策调整可能影响混淆方案的有效性</li>
+</ol>
+<hr>
+<p><em>文档生成时间：2026-02-27</em></p>
+
+</div><div class="related-readings"><h2>知识库导航</h2><p><a href="/archives/#知识库">返回知识库文章列表</a> · <a href="/tags/">浏览全部标签</a></p></div></article></main>
+  <footer class="site-footer-new"><div class="footer-metrics"><span>访问 <strong data-metric-total>—</strong></span><span>运行 <strong data-metric-days>—</strong> 天</span></div><span><a href="/privacy/">隐私政策</a> · <a href="/contact/">联系</a></span><span>© 2026 TechNotes</span><span>Built with HTML &amp; CSS · No external runtime</span></footer>
+  <script src="/scripts/metrics.js"></script>
+</body>
+</html>
