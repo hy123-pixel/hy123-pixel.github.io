@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description"
-        content="2025 年 6·18 小红书 xhsdev 后门事件：结合全网分析，拆解其暴露的移动端调试/测试工具链用了哪些服务、各自目的，以及一次 P0 事故的根因、影响与工程教训。">
+        content="2025 年 6·18，小红书被曝出通过隐藏入口进入开发者模式。这个事件把调试工具、测试链路和生产安全之间的边界暴露出来，下面按服务、权限和发布流程拆开看。">
     <title>从小红书 xhsdev 后门事件，看移动端调试体系与一次 P0 事故教训 · TechNotes</title>
     <link rel="icon" type="image/svg+xml" href="/assets/branding/technotes-favicon.svg"><link rel="icon" type="image/png" sizes="64x64" href="/assets/branding/technotes-favicon-64.png"><link rel="apple-touch-icon" href="/assets/branding/technotes-apple-touch-icon.png">
     <link rel="stylesheet" href="/styles/main.css">
@@ -16,7 +16,7 @@
     <header class="el-header site-header">
         <div class="site-header-inner"><a class="brand" href="/"><img class="brand-logo" src="/assets/branding/technotes-logo-icon.png" alt="TechNotes"><span class="brand-copy"><span class="brand-name">TechNotes</span><span class="brand-subtitle">Knowledge Base</span></span></a>
             <nav class="el-menu site-menu" aria-label="主导航"><a href="/">首页</a><a class="is-active"
-                    href="/archives/">文章</a><a href="/tags/">标签</a><a href="/links/">导航</a><a href="/tools/">工具</a><a
+                    href="/archives/">文章</a><a href="/tags/">标签</a><a href="/tools/">工具</a><a
                     href="/software/">资源推荐</a><a href="/about/">关于</a></nav><a
                 class="el-button el-button--text header-rss" href="/atom.xml">RSS</a>
         </div>
@@ -28,9 +28,7 @@
             <div class="post-topline"><span class="el-tag el-tag--primary">客户端工程</span><time>2026-08-06 · 约 16 分钟</time>
             </div>
             <h1>从小红书 xhsdev 后门事件，看移动端调试体系与一次 P0 事故教训</h1>
-            <p class="article-lead">2025 年 6·18，小红书被曝出一个隐藏的开发者后门：在「设置」页连点标题 6–10 次、输入口令 <code>xhsdev</code>
-                就能进入开发者模式，直接看到数据库表结构、推荐算法参数、内部微服务域名与端口、用户打点等核心信息。它既是一桩典型的 P0 级信息泄露事故，也意外成为一份「大厂移动端调试 /
-                测试工具链」的活样本。本文结合全网分析，拆解它暴露了哪些服务、各自为了解决什么问题，以及我们能从中借鉴和规避什么。</p>
+            <p class="article-lead">2025 年 6·18，小红书被曝出通过隐藏入口进入开发者模式。这个事件把调试工具、测试链路和生产安全之间的边界暴露出来，下面按服务、权限和发布流程拆开看。</p>
             <div class="article-meta"><span>难度：进阶</span><span>适合：移动端 / 客户端开发者、技术负责人，以及关心发布安全与工程规范的人</span></div>
             <hr>
             <h2>一、事件还原：一次「自行开盒」</h2>

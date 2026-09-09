@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="从 Tokenizer、注意力机制到训练三阶段与推理优化，建立对大语言模型的工程级认知。">
+  <meta name="description" content="想把 LLM 用到工程里，先要知道 token 如何进入模型、注意力为何昂贵，以及训练和推理分别花在哪里。文章沿着 Tokenizer、Transformer、KV Cache 和量化这条链路展开。">
   <title>从 0 开始理解大语言模型 · TechNotes</title>
   <link rel="icon" type="image/svg+xml" href="/assets/branding/technotes-favicon.svg"><link rel="icon" type="image/png" sizes="64x64" href="/assets/branding/technotes-favicon-64.png"><link rel="apple-touch-icon" href="/assets/branding/technotes-apple-touch-icon.png"><link rel="stylesheet" href="/styles/main.css">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5660839943345122" crossorigin="anonymous"></script>
 </head>
 <body class="element-theme">
-  <header class="el-header site-header"><div class="site-header-inner"><a class="brand" href="/"><img class="brand-logo" src="/assets/branding/technotes-logo-icon.png" alt="TechNotes"><span class="brand-copy"><span class="brand-name">TechNotes</span><span class="brand-subtitle">Knowledge Base</span></span></a><nav class="el-menu site-menu" aria-label="主导航"><a href="/">首页</a><a class="is-active" href="/archives/">文章</a><a href="/tags/">标签</a><a href="/links/">导航</a><a href="/tools/">工具</a><a href="/software/">资源推荐</a><a href="/libs/">开发库指南</a><a href="/about/">关于</a></nav><a class="el-button el-button--text header-rss" href="/atom.xml">RSS</a></div></header>
+  <header class="el-header site-header"><div class="site-header-inner"><a class="brand" href="/"><img class="brand-logo" src="/assets/branding/technotes-logo-icon.png" alt="TechNotes"><span class="brand-copy"><span class="brand-name">TechNotes</span><span class="brand-subtitle">Knowledge Base</span></span></a><nav class="el-menu site-menu" aria-label="主导航"><a href="/">首页</a><a class="is-active" href="/archives/">文章</a><a href="/tags/">标签</a><a href="/tools/">工具</a><a href="/software/">资源推荐</a><a href="/libs/">开发库指南</a><a href="/about/">关于</a></nav><a class="el-button el-button--text header-rss" href="/atom.xml">RSS</a></div></header>
   <main class="el-main article-shell">
     <article class="el-card article-card"><div class="article-cover"><img class="cover-img" src="/assets/covers/cover-ai-llm.svg" alt="从 0 开始理解大语言模型 封面"></div>
       <div class="post-topline"><span class="el-tag el-tag--primary">AI 系列</span><time>2024-08-01 · 13 分钟</time></div>
       <h1>从 0 开始理解大语言模型</h1>
-      <p class="article-lead">不讲玄学。从 Tokenizer 怎么切词、注意力为什么是 O(n²)、三阶段训练各自在学什么，到 KV Cache 与量化如何把推理变便宜——一次建立对 LLM 的工程级认知。</p><div class="article-visuals"><figure><img src="/assets/llm-1.svg" alt="大语言模型 核心概念示意图"><figcaption>模型的核心组成：Tokenizer → Transformer 层 → 输出头</figcaption></figure><figure><img src="/assets/llm-2.svg" alt="大语言模型 工作流程示意图"><figcaption>一次推理的链路：编码、注意力、采样</figcaption></figure><figure><img src="/assets/llm-3.svg" alt="大语言模型 实践检查示意图"><figcaption>工程检查清单：上下文设计 + 验证闭环</figcaption></figure></div>
+      <p class="article-lead">想把 LLM 用到工程里，先要知道 token 如何进入模型、注意力为何昂贵，以及训练和推理分别花在哪里。文章沿着 Tokenizer、Transformer、KV Cache 和量化这条链路展开。</p><div class="article-visuals"><figure><img src="/assets/llm-1.svg" alt="大语言模型 核心概念示意图"><figcaption>模型的核心组成：Tokenizer → Transformer 层 → 输出头</figcaption></figure><figure><img src="/assets/llm-2.svg" alt="大语言模型 工作流程示意图"><figcaption>一次推理的链路：编码、注意力、采样</figcaption></figure><figure><img src="/assets/llm-3.svg" alt="大语言模型 实践检查示意图"><figcaption>工程检查清单：上下文设计 + 验证闭环</figcaption></figure></div>
       <div class="article-meta"><span>难度：深入</span><span>适合：开发者 / 想真正搞懂模型的工程师</span></div>
       <hr>
       <h2>01 · Tokenizer：为什么 token 数≠字数</h2>
@@ -79,7 +79,7 @@ def call_llm(prompt: str) -> Answer | None:
     except ValidationError as e:
         print("输出不符合约束，需重试或兜底:", e)
         return None</code></pre>
-      <p class="article-end">理解原理不是为了背概念，而是为了知道问题该在模型、数据还是工作流里解决：幻觉靠证据与校验，慢靠 KV Cache 与量化，贵靠精简上下文。原理清楚，取舍才有底气。</p>
+      <p class="article-end">遇到模型答错、变慢或变贵时，先定位是数据、上下文还是推理阶段的问题。知道每层在做什么，才知道该改哪里。</p>
       <hr>
       <div class="related-readings"><h2>相关阅读</h2>
       <p>顺着工程链路继续：<a href="/ai-start/">第一次使用 AI，先理解这 7 件事</a>（建立正确使用心智）、<a href="/ai-models/">主流 AI 模型怎么选</a>（把能力映射到底层模型）、<a href="/ai-prompt/">Prompt 工程</a>（把上下文与约束写清楚的具体写法）。</p></div>

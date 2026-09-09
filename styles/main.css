@@ -1426,6 +1426,11 @@ a {
 .article-card ul, .article-card ol { padding-left: 24px; }
 .article-card li { margin: 7px 0; }
 .article-card pre { overflow-x: auto; margin: 20px 0; padding: 18px; border-radius: 6px; background: #1f2937; color: #e5e7eb; line-height: 1.7; }
+.article-shell, .article-card, .notes-content { min-width: 0; }
+.article-card h1, .article-card h2, .article-card h3, .article-card h4,
+.article-card p, .article-card li, .article-card td, .article-card th {
+  overflow-wrap: anywhere;
+}
 .callout { margin: 22px 0; padding: 15px 18px; border-left: 3px solid var(--el-blue); border-radius: 3px; background: #f4f9ff; color: #606266; line-height: 1.75; }
 .article-card table:not(.model-table) { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 14px; }
 .article-card table:not(.model-table) th,
@@ -1626,12 +1631,13 @@ a {
   .site-footer-new { display: block; padding: 0 16px 24px; line-height: 2; }
   .article-card { padding: 26px 20px; }
   .article-cover { height: 145px; margin: -26px -20px 26px; }
-  .article-card h1 { font-size: 32px; }
+  .article-card h1 { font-size: clamp(28px, 8.2vw, 32px); letter-spacing: -.04em; }
   .article-card p, .article-card li { font-size: 15px; }
   .article-meta { flex-wrap: wrap; gap: 5px 14px; }
   .section-heading { flex-wrap: wrap; gap: 12px; margin: 36px 0 14px; }
   .hero-actions { flex-wrap: wrap; }
   .article-card table:not(.model-table) { display: block; overflow-x: auto; }
+  .article-card :not(pre) > code { overflow-wrap: anywhere; white-space: normal; }
 
 /* 相关阅读：明确下划线，便于一眼辨认超链接 */
 .post-detail .post-content .related-readings a,
@@ -1646,10 +1652,8 @@ a {
 }
 
 /* TechNotes tools migrated into the dependency-free static toolbox */
-.tools-hero-actions,
-.links-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
-.tools-hero-actions .el-button,
-.links-hero-actions .el-button { margin-left: auto; }
+.tools-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.tools-hero-actions .el-button { margin-left: auto; }
 .tools-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 8px; border: 1px solid var(--el-border); border-radius: 10px; background: rgba(255,255,255,.82); box-shadow: 0 4px 16px rgba(52,52,70,.04); }
 .tool-filter { appearance: none; padding: 7px 12px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: #777788; font: inherit; font-size: 13px; cursor: pointer; transition: .2s; }
 .tool-filter:hover { border-color: #d9d9fb; color: #6872d8; }
@@ -1758,32 +1762,11 @@ a {
 .tool-toast { position: fixed; right: 24px; bottom: 24px; z-index: 1200; padding: 10px 14px; border: 1px solid #deddf0; border-radius: 8px; background: rgba(52,52,70,.94); color: #fff; font-size: 13px; box-shadow: 0 10px 26px rgba(15,23,42,.2); opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s, transform .2s; }
 .tool-toast.is-visible { opacity: 1; transform: translateY(0); }
 
-/* Static bookmark module populated from the TechNotes bookmark snapshot */
-.links-shell { max-width: 1120px; }
-.links-hero { padding-bottom: 28px; }
-.bookmark-section { margin-top: 34px; }
-.bookmark-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 14px; }
-.bookmark-section-heading h2 { margin: 0; color: var(--el-text); font-size: 25px; letter-spacing: -.035em; }
-.bookmark-section-heading > span { color: #a09faf; font-size: 12px; }
-.bookmark-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.bookmark-card { display: flex; align-items: flex-start; gap: 13px; min-width: 0; padding: 18px; border: 1px solid var(--el-border); border-radius: 10px; background: #fff; color: var(--el-text); box-shadow: 0 2px 12px rgba(0,0,0,.035); transition: border-color .2s, box-shadow .2s, transform .2s; }
-.bookmark-card:hover, .bookmark-card:focus-visible { border-color: #b9c8ff; box-shadow: 0 10px 24px rgba(109,124,244,.13); outline: none; transform: translateY(-3px); }
-.bookmark-card-local { background: linear-gradient(135deg, #fff, #f8f7ff); }
-.bookmark-icon { display: inline-flex; width: 44px; height: 44px; flex: 0 0 44px; align-items: center; justify-content: center; border-radius: 12px; background: #f0efff; color: #6872d8; font: 800 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: -.08em; }
-.bookmark-card:nth-child(2n) .bookmark-icon { background: #eefaf5; color: #54a27c; }
-.bookmark-card:nth-child(3n) .bookmark-icon { background: #fff5f1; color: #cc816c; }
-.bookmark-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 4px; }
-.bookmark-copy strong { color: var(--el-text); font-size: 16px; line-height: 1.35; }
-.bookmark-copy small { min-height: 21px; color: #777788; font-size: 13px; line-height: 1.6; }
-.bookmark-copy em { overflow: hidden; color: #aaa9b7; font: normal 11px ui-monospace, SFMono-Regular, Menlo, monospace; text-overflow: ellipsis; white-space: nowrap; }
-.links-note { margin: 28px 0 0; color: #a09faf; font-size: 12px; line-height: 1.8; }
-
 @media (max-width: 980px) {
   .world-time-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .bookmark-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 700px) {
-  .tools-hero-actions .el-button, .links-hero-actions .el-button { margin-left: 0; }
+  .tools-hero-actions .el-button { margin-left: 0; }
   .tool-output-columns, .tool-two-col { grid-template-columns: 1fr; }
   .tool-three-col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .timestamp-panel { grid-template-columns: 1fr; }
@@ -1794,8 +1777,6 @@ a {
   .palette-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gradient-presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-gradient-preview { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .bookmark-grid { grid-template-columns: 1fr; }
-  .bookmark-section-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
   .tool-toast { right: 16px; bottom: 16px; left: 16px; text-align: center; }
 }
 @media (max-width: 700px) {

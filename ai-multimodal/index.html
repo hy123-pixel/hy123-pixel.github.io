@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="多模态 AI 的原理、视觉编码器、VLM 架构与落地坑：从单模态到统一表示，从描述图到基于图做决策。">
+  <meta name="description" content="让模型同时处理文字、图片、音频和视频，难点不只是把几个输入拼在一起。从编码、对齐、延迟和隐私四个方面说明，多模态能力怎样才适合接进真实流程。">
   <title>多模态 AI：模型开始理解真实世界 · TechNotes</title>
   <link rel="icon" type="image/svg+xml" href="/assets/branding/technotes-favicon.svg"><link rel="icon" type="image/png" sizes="64x64" href="/assets/branding/technotes-favicon-64.png"><link rel="apple-touch-icon" href="/assets/branding/technotes-apple-touch-icon.png"><link rel="stylesheet" href="/styles/main.css">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5660839943345122" crossorigin="anonymous"></script>
 </head>
 <body class="element-theme">
-  <header class="el-header site-header"><div class="site-header-inner"><a class="brand" href="/"><img class="brand-logo" src="/assets/branding/technotes-logo-icon.png" alt="TechNotes"><span class="brand-copy"><span class="brand-name">TechNotes</span><span class="brand-subtitle">Knowledge Base</span></span></a><nav class="el-menu site-menu" aria-label="主导航"><a href="/">首页</a><a class="is-active" href="/archives/">文章</a><a href="/tags/">标签</a><a href="/links/">导航</a><a href="/tools/">工具</a><a href="/software/">资源推荐</a><a href="/libs/">开发库指南</a><a href="/about/">关于</a></nav><a class="el-button el-button--text header-rss" href="/atom.xml">RSS</a></div></header>
+  <header class="el-header site-header"><div class="site-header-inner"><a class="brand" href="/"><img class="brand-logo" src="/assets/branding/technotes-logo-icon.png" alt="TechNotes"><span class="brand-copy"><span class="brand-name">TechNotes</span><span class="brand-subtitle">Knowledge Base</span></span></a><nav class="el-menu site-menu" aria-label="主导航"><a href="/">首页</a><a class="is-active" href="/archives/">文章</a><a href="/tags/">标签</a><a href="/tools/">工具</a><a href="/software/">资源推荐</a><a href="/libs/">开发库指南</a><a href="/about/">关于</a></nav><a class="el-button el-button--text header-rss" href="/atom.xml">RSS</a></div></header>
   <main class="el-main article-shell">
     <article class="el-card article-card">
       <div class="article-cover"><img class="cover-img" src="/assets/covers/cover-ai-multimodal.svg" alt="多模态 AI：模型开始理解真实世界 封面"></div>
       <div class="post-topline"><span class="el-tag el-tag--primary">AI 系列</span><time>2024-08-16 · 14 分钟</time></div>
       <h1>多模态 AI：模型开始理解真实世界</h1>
-      <p class="article-lead">读完这篇，你能说清楚：为什么多模态比"两个模型拼一起"难得多、一张图是怎么被变成模型能读懂的"词"、以及当你想让 AI 基于截图去点按钮时，真正该担心的延迟、成本与对齐问题。</p>
+      <p class="article-lead">让模型同时处理文字、图片、音频和视频，难点不只是把几个输入拼在一起。从编码、对齐、延迟和隐私四个方面说明，多模态能力怎样才适合接进真实流程。</p>
       <div class="article-visuals">
         <figure><img src="/assets/multimodal-1.svg" alt="多模态 AI 核心概念示意图"><figcaption>多模态 AI：核心概念与关键组成</figcaption></figure>
         <figure><img src="/assets/multimodal-2.svg" alt="多模态 AI 工作流程示意图"><figcaption>多模态 AI：从输入到输出的工作流程</figcaption></figure>
@@ -115,7 +115,7 @@ action = json.loads(r.json()["choices"][0]["message"]["content"])
       </table>
       <div class="callout"><strong>工程取舍：</strong>不是所有场景都需要最贵的原生多模态大模型。文档 OCR 用专用引擎、图表理解用 VLM、实时语音用 ASR 管线——把多模态拆成"哪一步需要哪种理解"，往往比"一张图丢给一个大模型"更准、更省、更可控。</div>
 
-      <p class="article-end">多模态的突破，是让文字、图像、音频与视频进入同一个语义空间，从而把"看懂"变成"能做事"。当模型能同时处理截图、录音和文档，真正的门槛就从"识别内容"转向"设计权限、延迟与脱敏"——能力越丰富，越要把隐私与边界前置。先想清楚模型看完图要产出什么结构化动作，再决定用哪种编码器、什么分辨率。</p>
+      <p class="article-end">多模态项目先定义输出动作，再决定输入分辨率、编码器和模型。能否稳定处理异常图片、隐私信息和延迟波动，往往比识别演示更重要。</p>
 
       <div class="related-readings"><h2>相关阅读</h2>
       <p>继续深入：<a href="/ai-scenes/">10 个普通人每天都能用到的 AI 场景</a>（把多模态能力落到具体工作流）；<a href="/ai-future/">AI 的下一站：从聊天机器人到工作流操作系统</a>（多模态如何嵌入 Agent）；<a href="/ai-governance/">AI 应用上线前：隐私、安全与治理清单</a>（截图里的 PII 怎么处理）。</p></div>

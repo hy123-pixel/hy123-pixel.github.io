@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="从离线数据集到线上反馈闭环，建立 AI 应用的三层评估与完整评估矩阵。">
+  <meta name="description" content="模型换了，用户是否真的得到更好的结果，不能靠感觉判断。这里从黄金集、离线评测和线上信号开始，整理一套能回归、能定位问题的评估流程。">
   <title>AI 应用不是 Demo：如何建立可量化的评估体系 · TechNotes</title>
   <link rel="icon" type="image/svg+xml" href="/assets/branding/technotes-favicon.svg"><link rel="icon" type="image/png" sizes="64x64" href="/assets/branding/technotes-favicon-64.png"><link rel="apple-touch-icon" href="/assets/branding/technotes-apple-touch-icon.png"><link rel="stylesheet" href="/styles/main.css">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5660839943345122" crossorigin="anonymous"></script>
 </head>
 <body class="element-theme">
-  <header class="el-header site-header"><div class="site-header-inner"><a class="brand" href="/"><img class="brand-logo" src="/assets/branding/technotes-logo-icon.png" alt="TechNotes"><span class="brand-copy"><span class="brand-name">TechNotes</span><span class="brand-subtitle">Knowledge Base</span></span></a><nav class="el-menu site-menu" aria-label="主导航"><a href="/">首页</a><a class="is-active" href="/archives/">文章</a><a href="/tags/">标签</a><a href="/links/">导航</a><a href="/tools/">工具</a><a href="/software/">资源推荐</a><a href="/libs/">开发库指南</a><a href="/about/">关于</a></nav><a class="el-button el-button--text header-rss" href="/atom.xml">RSS</a></div></header>
+  <header class="el-header site-header"><div class="site-header-inner"><a class="brand" href="/"><img class="brand-logo" src="/assets/branding/technotes-logo-icon.png" alt="TechNotes"><span class="brand-copy"><span class="brand-name">TechNotes</span><span class="brand-subtitle">Knowledge Base</span></span></a><nav class="el-menu site-menu" aria-label="主导航"><a href="/">首页</a><a class="is-active" href="/archives/">文章</a><a href="/tags/">标签</a><a href="/tools/">工具</a><a href="/software/">资源推荐</a><a href="/libs/">开发库指南</a><a href="/about/">关于</a></nav><a class="el-button el-button--text header-rss" href="/atom.xml">RSS</a></div></header>
   <main class="el-main article-shell">
     <article class="el-card article-card">
       <div class="article-cover"><img class="cover-img" src="/assets/covers/cover-ai-eval.svg" alt="AI 应用不是 Demo：如何建立评估体系 封面"></div>
       <div class="post-topline"><span class="el-tag el-tag--primary">AI 系列</span><time>2024-08-02 · 12 分钟</time></div>
       <h1>AI 应用不是 Demo：如何建立可量化的评估体系</h1>
-      <p class="article-lead">模型换得再快，没有评估方法，你其实不知道产品有没有变好。本文给出“先定义好答案、再分层评估、最后闭环”的落地框架，并扩展成一张完整的评估矩阵。</p>
+      <p class="article-lead">模型换了，用户是否真的得到更好的结果，不能靠感觉判断。这里从黄金集、离线评测和线上信号开始，整理一套能回归、能定位问题的评估流程。</p>
       <div class="article-visuals">
         <figure><img src="/assets/eval-1.svg" alt="AI 评估 核心概念示意图"><figcaption>AI 评估：定义“好答案”的维度</figcaption></figure>
         <figure><img src="/assets/eval-2.svg" alt="AI 评估 工作流程示意图"><figcaption>AI 评估：三层评估与反馈闭环</figcaption></figure>
@@ -31,7 +31,7 @@
       <div class="callout"><strong>为什么重要：</strong>离线高分 ≠ 线上好用。集成层验证链路，线上层验证真实价值，三层缺一不可。</div>
 
       <h2>扩展成一张完整评估矩阵</h2>
-      <p>把三层评估再按“指标类型 × 阶段”展开，得到可分配到人、可纳入 CI 的矩阵。下面这张表比“准确率”信息密度高得多：</p>
+      <p>把三层评估再按“指标类型 × 阶段”展开，得到可分配到人、可纳入 CI 的矩阵。这张表比“准确率”信息密度高得多：</p>
       <table>
         <thead><tr><th>阶段</th><th>指标</th><th>衡量什么</th><th>采集方式</th></tr></thead>
         <tbody>
@@ -75,7 +75,7 @@ def judge(question, context, answer) -> Verdict:
       <h2>线上监控与反馈闭环</h2>
       <p>线上不是终点，是下一轮评估的起点。把用户的“点踩/追问/人工接管/编辑后的答案”回收到黄金集，长尾失败样本由此持续补充。闭环节奏是：线上发现 bad case → 归入回归集 → 离线修复 → CI 验证 → 灰度上线 → 监控新 bad case。评估体系的意义，正在于让你说清“这次改动到底让哪一类问题变好或变差”。</p>
       <div class="callout"><strong>小贴士：</strong>把最易失败的 20% 长尾问题单独建集。它们量小但决定信任，平均分掩盖不了它们的恶化。</div>
-      <p class="article-end">评估体系不是追求一个漂亮的平均分，而是让每一次发布都可解释、可回归、可信任。固定一组黄金集，每次只改一个变量，盯住长尾与延迟成本，产品才会持续被人信赖。</p>
+      <p class="article-end">评估的目标不是追一个漂亮的平均分，而是知道哪类任务变了、为什么变、是否值得上线。固定黄金集，每次只改一个变量，再把长尾和成本一起记下来。</p>
       <hr>
       <div class="related-readings"><p><strong>相关阅读：</strong><a href="/ai-rag/">RAG 不是魔法：一条可靠检索链路的工程拆解</a> · <a href="/ai-coding/">AI 编程：从补全代码到协作式开发</a> · <a href="/ai-local/">本地模型还有意义吗：开源与端侧 AI 的机会</a></p></div>
     </article>

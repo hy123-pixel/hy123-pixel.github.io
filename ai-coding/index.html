@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AI 编程助手的三种模式、上下文工程、Spec 驱动工作流与测试评审实战。">
+  <meta name="description" content="AI 编程助手适合缩短实现和验证之间的距离，不适合替你做系统设计。下面按补全、对话协作和 Spec 驱动三种用法，说明各自的边界、上下文准备和验收方式。">
   <title>AI 编程：从补全代码到协作式开发的工程方法论 · TechNotes</title>
   <link rel="icon" type="image/svg+xml" href="/assets/branding/technotes-favicon.svg"><link rel="icon" type="image/png" sizes="64x64" href="/assets/branding/technotes-favicon-64.png"><link rel="apple-touch-icon" href="/assets/branding/technotes-apple-touch-icon.png"><link rel="stylesheet" href="/styles/main.css">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5660839943345122" crossorigin="anonymous"></script>
 </head>
 <body class="element-theme">
-  <header class="el-header site-header"><div class="site-header-inner"><a class="brand" href="/"><img class="brand-logo" src="/assets/branding/technotes-logo-icon.png" alt="TechNotes"><span class="brand-copy"><span class="brand-name">TechNotes</span><span class="brand-subtitle">Knowledge Base</span></span></a><nav class="el-menu site-menu" aria-label="主导航"><a href="/">首页</a><a class="is-active" href="/archives/">文章</a><a href="/tags/">标签</a><a href="/links/">导航</a><a href="/tools/">工具</a><a href="/software/">资源推荐</a><a href="/libs/">开发库指南</a><a href="/about/">关于</a></nav><a class="el-button el-button--text header-rss" href="/atom.xml">RSS</a></div></header>
+  <header class="el-header site-header"><div class="site-header-inner"><a class="brand" href="/"><img class="brand-logo" src="/assets/branding/technotes-logo-icon.png" alt="TechNotes"><span class="brand-copy"><span class="brand-name">TechNotes</span><span class="brand-subtitle">Knowledge Base</span></span></a><nav class="el-menu site-menu" aria-label="主导航"><a href="/">首页</a><a class="is-active" href="/archives/">文章</a><a href="/tags/">标签</a><a href="/tools/">工具</a><a href="/software/">资源推荐</a><a href="/libs/">开发库指南</a><a href="/about/">关于</a></nav><a class="el-button el-button--text header-rss" href="/atom.xml">RSS</a></div></header>
   <main class="el-main article-shell">
     <article class="el-card article-card">
       <div class="article-cover"><img class="cover-img" src="/assets/covers/cover-ai-coding.svg" alt="AI 编程：从补全代码到协作式开发 封面"></div>
       <div class="post-topline"><span class="el-tag el-tag--primary">AI 系列</span><time>2024-08-14 · 14 分钟</time></div>
       <h1>AI 编程：从补全代码到协作式开发的工程方法论</h1>
-      <p class="article-lead">AI 编程助手最擅长的不是替你设计整个系统，而是缩短“想法—实现—验证”的循环。本文讲清三种模式的边界、上下文该怎么喂、以及 Spec 驱动的安全工作流。</p>
+      <p class="article-lead">AI 编程助手适合缩短实现和验证之间的距离，不适合替你做系统设计。下面按补全、对话协作和 Spec 驱动三种用法，说明各自的边界、上下文准备和验收方式。</p>
       <div class="article-visuals">
         <figure><img src="/assets/coding-1.svg" alt="AI 编程 核心概念示意图"><figcaption>AI 编程：三种模式的能力边界</figcaption></figure>
         <figure><img src="/assets/coding-2.svg" alt="AI 编程 工作流程示意图"><figcaption>AI 编程：Spec 驱动的协作工作流</figcaption></figure>
@@ -75,7 +75,7 @@
       <h2>安全：别让便利变成事故</h2>
       <p>三个真实风险。<strong>秘钥泄露</strong>：Agent 读仓库时可能把 <code>.env</code> 内容贴进日志或回复，务必在上下文里排除密钥文件、用 git-secrets 扫描。<strong>许可证风险</strong>：模型可能“记忆式”吐出某 GPL 代码片段，商用需许可证合规检查（如 FOSSA / ScanCode）。<strong>能力评测</strong>：别只看 demo，用 <strong>SWE-bench</strong> 这类真实 GitHub issue→PR 基准衡量模型解决真实工程问题的能力，它比“让它写一个快排”更接近生产难度。</p>
       <div class="callout callout--warn"><strong>踩坑提醒：</strong>把 AI 生成代码直接合并进主干是高危操作。所有模型改动必须过编译、测试、静态检查、人工 diff 四道关，再谈合并。</div>
-      <p class="article-end">AI 编程不是把键盘交给模型，而是把更多时间还给设计、判断和验证。选对模式、喂对上下文、用 Spec 框住范围、拿测试与评审兑现价值——你交付的不是更多代码，而是更可信的代码。</p>
+      <p class="article-end">AI 编程的收益来自更快的反馈，不是更快地产生大段代码。把任务范围写进 Spec，用测试和评审把模型输出收回来，结果通常更稳。</p>
       <hr>
       <div class="related-readings"><p><strong>相关阅读：</strong><a href="/ai-rag/">RAG 不是魔法：一条可靠检索链路的工程拆解</a> · <a href="/ai-eval/">AI 应用不是 Demo：如何建立评估体系</a> · <a href="/ai-local/">本地模型还有意义吗：开源与端侧 AI 的机会</a></p></div>
     </article>

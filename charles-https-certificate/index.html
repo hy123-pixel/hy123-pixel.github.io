@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="从电脑端 SSL Proxying 到 iOS / Android 安装与信任证书，完整梳理 Charles HTTPS 抓包配置与排障步骤。">
+  <meta name="description" content="Charles 的 HTTPS 抓包要同时处理电脑端代理、移动设备证书安装和系统信任设置。按这条链路逐项排查，通常比反复重装证书更快定位问题。">
   <title>Charles 安装和配置 HTTPS 证书 · 知识库 · TechNotes</title>
   <link rel="icon" type="image/svg+xml" href="/assets/branding/technotes-favicon.svg">
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/branding/technotes-favicon-64.png">
@@ -12,8 +12,8 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5660839943345122" crossorigin="anonymous"></script>
 </head>
 <body class="element-theme">
-  <header class="el-header site-header"><div class="site-header-inner"><a class="brand" href="/"><img class="brand-logo" src="/assets/branding/technotes-logo-icon.png" alt="TechNotes"><span class="brand-copy"><span class="brand-name">TechNotes</span><span class="brand-subtitle">Knowledge Base</span></span></a><nav class="el-menu site-menu" aria-label="主导航"><a href="/">首页</a><a class="is-active" href="/archives/">文章</a><a href="/tags/">标签</a><a href="/links/">导航</a><a href="/tools/">工具</a><a href="/software/">资源推荐</a><a href="/libs/">开发库指南</a><a href="/about/">关于</a></nav><a class="el-button el-button--text header-rss" href="/atom.xml">RSS</a></div></header>
-  <main class="el-main article-shell"><article class="el-card article-card"><div class="article-cover"><img class="cover-img" src="/assets/covers/cover-ios-network.svg" alt="Charles 安装和配置 HTTPS 证书 封面"></div><div class="post-topline"><span class="el-tag el-tag--primary">iOS 调试</span><time>2026-02-27 · 约 5 分钟</time></div><h1>Charles 安装和配置 HTTPS 证书</h1><p class="article-lead">从电脑端 SSL Proxying 到 iOS / Android 安装与信任证书，完整梳理 Charles HTTPS 抓包配置与排障步骤。</p><div class="notes-content">
+  <header class="el-header site-header"><div class="site-header-inner"><a class="brand" href="/"><img class="brand-logo" src="/assets/branding/technotes-logo-icon.png" alt="TechNotes"><span class="brand-copy"><span class="brand-name">TechNotes</span><span class="brand-subtitle">Knowledge Base</span></span></a><nav class="el-menu site-menu" aria-label="主导航"><a href="/">首页</a><a class="is-active" href="/archives/">文章</a><a href="/tags/">标签</a><a href="/tools/">工具</a><a href="/software/">资源推荐</a><a href="/libs/">开发库指南</a><a href="/about/">关于</a></nav><a class="el-button el-button--text header-rss" href="/atom.xml">RSS</a></div></header>
+  <main class="el-main article-shell"><article class="el-card article-card"><div class="article-cover"><img class="cover-img" src="/assets/covers/cover-ios-network.svg" alt="Charles 安装和配置 HTTPS 证书 封面"></div><div class="post-topline"><span class="el-tag el-tag--primary">iOS 调试</span><time>2026-02-27 · 约 5 分钟</time></div><h1>Charles 安装和配置 HTTPS 证书</h1><p class="article-lead">Charles 的 HTTPS 抓包要同时处理电脑端代理、移动设备证书安装和系统信任设置。按这条链路逐项排查，通常比反复重装证书更快定位问题。</p><div class="notes-content">
 <blockquote>
 <p>Charles 是一款常用的 HTTP 代理工具，可以用来抓包、调试网络请求。</p>
 </blockquote>

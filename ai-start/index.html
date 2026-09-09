@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="从概率本质、上下文窗口到 RAG 与隐私边界，系统理解 LLM 的工作原理与正确使用方式。">
+  <meta name="description" content="第一次用 AI，先别急着背工具名称。模型为什么会编、长文本为什么会漏、token 怎么算，以及 RAG 和 Agent 何时值得引入，这七件事决定了后面的使用方式。">
   <title>第一次使用 AI，先理解这 7 件事 · TechNotes</title>
   <link rel="icon" type="image/svg+xml" href="/assets/branding/technotes-favicon.svg"><link rel="icon" type="image/png" sizes="64x64" href="/assets/branding/technotes-favicon-64.png"><link rel="apple-touch-icon" href="/assets/branding/technotes-apple-touch-icon.png"><link rel="stylesheet" href="/styles/main.css">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5660839943345122" crossorigin="anonymous"></script>
 </head>
 <body class="element-theme">
-  <header class="el-header site-header"><div class="site-header-inner"><a class="brand" href="/"><img class="brand-logo" src="/assets/branding/technotes-logo-icon.png" alt="TechNotes"><span class="brand-copy"><span class="brand-name">TechNotes</span><span class="brand-subtitle">Knowledge Base</span></span></a><nav class="el-menu site-menu" aria-label="主导航"><a href="/">首页</a><a class="is-active" href="/archives/">文章</a><a href="/tags/">标签</a><a href="/links/">导航</a><a href="/tools/">工具</a><a href="/software/">资源推荐</a><a href="/libs/">开发库指南</a><a href="/about/">关于</a></nav><a class="el-button el-button--text header-rss" href="/atom.xml">RSS</a></div></header>
+  <header class="el-header site-header"><div class="site-header-inner"><a class="brand" href="/"><img class="brand-logo" src="/assets/branding/technotes-logo-icon.png" alt="TechNotes"><span class="brand-copy"><span class="brand-name">TechNotes</span><span class="brand-subtitle">Knowledge Base</span></span></a><nav class="el-menu site-menu" aria-label="主导航"><a href="/">首页</a><a class="is-active" href="/archives/">文章</a><a href="/tags/">标签</a><a href="/tools/">工具</a><a href="/software/">资源推荐</a><a href="/libs/">开发库指南</a><a href="/about/">关于</a></nav><a class="el-button el-button--text header-rss" href="/atom.xml">RSS</a></div></header>
   <main class="el-main article-shell">
     <article class="el-card article-card">
       <div class="article-cover"><img class="cover-img" src="/assets/covers/cover-ai-start.svg" alt="第一次使用 AI，先理解这 7 件事 封面"></div>
       <div class="post-topline"><span class="el-tag el-tag--primary">AI 系列</span><time>2024-08-05 · 12 分钟</time></div>
       <h1>第一次使用 AI，先理解这 7 件事</h1>
-      <p class="article-lead">如果你已经用过豆包、通义或 ChatGPT，却总觉得“它好像懂，又经常胡说”，这篇文章帮你把模糊的感觉换成可操作的原则：为什么模型会编、长文本为什么丢信息、token 怎么计费、以及 RAG 与 Agent 各自该什么时候上。</p>
+      <p class="article-lead">第一次用 AI，先别急着背工具名称。模型为什么会编、长文本为什么会漏、token 怎么算，以及 RAG 和 Agent 何时值得引入，这七件事决定了后面的使用方式。</p>
       <div class="article-visuals">
         <figure><img src="/assets/start-1.svg" alt="AI 入门 核心概念示意图"><figcaption>概率生成：模型并不检索事实，而是在预测下一个 token</figcaption></figure>
         <figure><img src="/assets/start-2.svg" alt="AI 入门 工作流程示意图"><figcaption>一条请求的真实链路：tokenize → 上下文 → 采样生成 → 程序校验</figcaption></figure>
@@ -80,7 +80,7 @@ safe_prompt = mask(raw_input)  # 只把 safe_prompt 发给模型</code></pre>
 
       <h2>7. 真正学会 AI，是亲手跑完一个小任务</h2>
       <p>与其再记一堆概念，不如今天就挑一个每周都出现的小任务——整理会议记录、生成周报、把粗糙需求改写成开发任务卡——亲手跑完一遍，并刻意应用上面的原则：先给证据再问结论、控制 token、敏感信息脱敏、对关键输出做验证。你会在真实使用里，比读十篇文章更快摸清模型的边界与节奏。</p>
-      <p class="article-end">回到起点：AI 不是搜索引擎，而是一个需要你提供证据、约束和验收的协作者。把“它会不会编”变成“我怎么让它没法编”，你就已经跨过了入门到实用的那道坎。</p>
+      <p class="article-end">AI 好不好用，取决于你给它的资料、限制和检查方式。先从一个低风险的小任务开始，记录哪里出错，再逐步增加复杂度。</p>
       <hr>
       <div class="related-readings"><h2>相关阅读</h2>
       <p>想继续深入，可以顺着这条链路读：<a href="/ai-llm/">从 0 开始理解大语言模型</a>（搞懂 token 与注意力机制）、<a href="/ai-models/">主流 AI 模型怎么选</a>（按任务挑模型）、<a href="/ai-prompt/">Prompt 工程</a>（把任务写清楚的具体写法）。</p></div>

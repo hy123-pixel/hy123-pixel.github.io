@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="RAG 检索增强生成的工程深度实践：选型、切分、混合检索、重排与生产评估。">
+  <meta name="description" content="RAG 的问题通常不在模型不够大，而在答案没有被正确的资料托住。这里沿着切分、召回、重排、引用和评估逐步检查，看看每一环会把误差带到哪里。">
   <title>RAG 不是魔法：一条可靠检索链路的工程拆解 · TechNotes</title>
   <link rel="icon" type="image/svg+xml" href="/assets/branding/technotes-favicon.svg"><link rel="icon" type="image/png" sizes="64x64" href="/assets/branding/technotes-favicon-64.png"><link rel="apple-touch-icon" href="/assets/branding/technotes-apple-touch-icon.png"><link rel="stylesheet" href="/styles/main.css">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5660839943345122" crossorigin="anonymous"></script>
 </head>
 <body class="element-theme">
-  <header class="el-header site-header"><div class="site-header-inner"><a class="brand" href="/"><img class="brand-logo" src="/assets/branding/technotes-logo-icon.png" alt="TechNotes"><span class="brand-copy"><span class="brand-name">TechNotes</span><span class="brand-subtitle">Knowledge Base</span></span></a><nav class="el-menu site-menu" aria-label="主导航"><a href="/">首页</a><a class="is-active" href="/archives/">文章</a><a href="/tags/">标签</a><a href="/links/">导航</a><a href="/tools/">工具</a><a href="/software/">资源推荐</a><a href="/libs/">开发库指南</a><a href="/about/">关于</a></nav><a class="el-button el-button--text header-rss" href="/atom.xml">RSS</a></div></header>
+  <header class="el-header site-header"><div class="site-header-inner"><a class="brand" href="/"><img class="brand-logo" src="/assets/branding/technotes-logo-icon.png" alt="TechNotes"><span class="brand-copy"><span class="brand-name">TechNotes</span><span class="brand-subtitle">Knowledge Base</span></span></a><nav class="el-menu site-menu" aria-label="主导航"><a href="/">首页</a><a class="is-active" href="/archives/">文章</a><a href="/tags/">标签</a><a href="/tools/">工具</a><a href="/software/">资源推荐</a><a href="/libs/">开发库指南</a><a href="/about/">关于</a></nav><a class="el-button el-button--text header-rss" href="/atom.xml">RSS</a></div></header>
   <main class="el-main article-shell">
     <article class="el-card article-card">
       <div class="article-cover"><img class="cover-img" src="/assets/covers/cover-ai-rag.svg" alt="RAG 检索增强生成的工程实践 封面"></div>
       <div class="post-topline"><span class="el-tag el-tag--primary">AI 系列</span><time>2024-08-01 · 13 分钟</time></div>
       <h1>RAG 不是魔法：一条可靠检索链路的工程拆解</h1>
-      <p class="article-lead">换更大的模型往往救不了“答非所问”。真正决定 RAG 上限的，是你能否把答案锚定到自己的资料——本文把检索链路拆开，讲清每一步的取舍与踩坑。</p>
+      <p class="article-lead">RAG 的问题通常不在模型不够大，而在答案没有被正确的资料托住。这里沿着切分、召回、重排、引用和评估逐步检查，看看每一环会把误差带到哪里。</p>
       <div class="article-visuals">
         <figure><img src="/assets/rag-1.svg" alt="RAG 核心概念示意图"><figcaption>RAG：核心组成与职责边界</figcaption></figure>
         <figure><img src="/assets/rag-2.svg" alt="RAG 工作流程示意图"><figcaption>RAG：从查询到带引用答案的链路</figcaption></figure>
@@ -80,7 +80,7 @@ def hybrid_search(query_vec, query_tokens, dense_idx, bm25, chunks, k=20):
       <p>评估要分两段看。检索侧看<strong>召回率（Recall@k）</strong>：正确答案是否出现在召回的 k 个块里——这决定“模型有没有机会答对”。生成侧看<strong>答案忠实度（Faithfulness）</strong>与<strong>上下文利用率</strong>：模型是否真的基于检索内容作答、有没有编造上下文之外的信息（幻觉率）。实用做法是用 LLM-as-judge 对“答案是否可由给定片段推导”打分，但需定期人工抽检校准，避免评审模型本身有偏差。</p>
       <p>生产坑集中在三处：其一是<strong>上下文污染</strong>，召回块太多太杂，模型反而被带偏，要靠 reranker 收紧；其二是<strong>元数据丢失</strong>导致无法溯源，前面已强调；其三是<strong>冷启动无评估集</strong>，建议上线第一天就人工收集 50–100 条真实问答作为黄金集（golden set），每次改动只变一个变量（切分/Prompt/模型/重排阈值）跑回归。</p>
       <div class="callout callout--warn"><strong>踩坑提醒：</strong>不要只看“平均分变高”。把最易失败的 20% 长尾问题单独盯，它们往往决定用户是否信任整个系统。</div>
-      <p class="article-end">RAG 的核心不在模型多大，而在你能否把答案锚定到自己的资料。把切分、混合召回、重排、引用和量化评估每一环做扎实，模型才真正成为你知识的延伸，而不是又一个会自信胡说的对话框。</p>
+      <p class="article-end">RAG 要先保证资料找得对，再讨论模型答得像不像。切分、召回、重排和引用每一环都留指标，出了问题才能判断该改数据还是改模型。</p>
       <hr>
       <div class="related-readings"><p><strong>相关阅读：</strong><a href="/ai-coding/">AI 编程：从补全代码到协作式开发</a> · <a href="/ai-eval/">AI 应用不是 Demo：如何建立评估体系</a> · <a href="/ai-local/">本地模型还有意义吗：开源与端侧 AI 的机会</a></p></div>
     </article>
