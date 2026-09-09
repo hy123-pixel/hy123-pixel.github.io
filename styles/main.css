@@ -1361,10 +1361,24 @@ a {
 .quick-panel { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 18px; padding: 25px 28px; background: #f8fbff; }
 .quick-panel h2 { font-size: 19px; }
 .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 16px; border: 1px solid var(--el-border); border-radius: 8px; background: #fff; box-shadow: 0 2px 12px rgba(0, 0, 0, .025); }
-.beginner-banner { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 18px; padding: 23px 28px; border-color: #e0def7; background: linear-gradient(100deg, #fff, #faf8ff); }
-.beginner-banner h2 { margin: 0 0 5px; color: var(--el-text); font-size: 21px; letter-spacing: -.03em; }
-.beginner-banner p:not(.eyebrow) { margin: 0; color: var(--el-muted); font-size: 14px; }
-.vapor-banner { border-color: #cfe8ff; background: linear-gradient(100deg, #fff, #f4fbff); }
+.content-paths { margin-top: 18px; padding: 26px 28px 28px; border-color: #e0def7; background: linear-gradient(120deg, #fff 0%, #faf8ff 58%, #f4fbff 100%); }
+.content-paths-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
+.content-paths-intro .eyebrow { margin-bottom: 8px; }
+.content-paths-intro h2 { margin: 0; color: var(--el-text); font-size: 23px; letter-spacing: -.035em; }
+.content-paths-intro > p { max-width: 410px; margin: 0; color: var(--el-muted); font-size: 14px; line-height: 1.7; }
+.content-path-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.content-path { position: relative; display: flex; min-height: 184px; flex-direction: column; justify-content: space-between; padding: 18px; overflow: hidden; border: 1px solid #ebe9f4; border-radius: 8px; background: rgba(255,255,255,.78); color: inherit; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.content-path::before { position: absolute; top: 0; right: 0; left: 0; height: 3px; background: var(--path-color); content: ''; }
+.content-path:hover { border-color: var(--path-color); box-shadow: 0 9px 22px rgba(64, 80, 160, .11); transform: translateY(-3px); }
+.content-path-vapor { --path-color: #6d7cf4; --path-soft: #edf0ff; }
+.content-path-ai { --path-color: #b06be8; --path-soft: #f7edff; }
+.content-path-knowledge { --path-color: #36a889; --path-soft: #eaf9f4; }
+.content-path .eyebrow { margin: 0 0 10px; color: var(--path-color); font-size: 10px; letter-spacing: .13em; }
+.content-path h3 { margin: 0 0 8px; color: var(--el-text); font-size: 19px; letter-spacing: -.025em; }
+.content-path p:not(.eyebrow) { margin: 0; color: #666779; font-size: 13px; line-height: 1.7; }
+.path-index { position: absolute; top: 15px; right: 17px; color: var(--path-color); font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; opacity: .72; }
+.path-arrow { align-self: flex-end; width: 29px; height: 29px; margin-top: 14px; border-radius: 50%; background: var(--path-soft); color: var(--path-color); font-size: 20px; line-height: 27px; text-align: center; transition: transform .2s; }
+.content-path:hover .path-arrow { transform: translateX(4px); }
 .advanced-strip { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 38px; padding: 26px 29px; border-radius: 8px; background: #343446; color: #fff; box-shadow: 0 8px 22px rgba(52,52,70,.14); }
 .advanced-strip .eyebrow { color: #b9b4f5; }
 .advanced-strip h2 { margin: 0 0 5px; font-size: 22px; letter-spacing: -.03em; }
@@ -1598,8 +1612,11 @@ a {
   .stat-item:nth-child(2) { border-right: 0; }
   .stat-item:nth-child(-n+2) { border-bottom: 1px solid var(--el-border); }
   .explore-layout { grid-template-columns: 1fr; }
-  .beginner-banner { display: block; padding: 22px; }
-  .beginner-banner .el-button { margin-top: 16px; }
+  .content-paths { padding: 22px; }
+  .content-paths-intro { display: block; margin-bottom: 16px; }
+  .content-paths-intro > p { margin-top: 8px; }
+  .content-path-grid { grid-template-columns: 1fr; gap: 10px; }
+  .content-path { min-height: 0; padding: 17px; }
   .advanced-strip { display: block; padding: 23px; }
   .advanced-links { margin-top: 18px; }
   .advanced-links a { flex: 1; }

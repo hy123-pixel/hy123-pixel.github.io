@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#087f9b"/><stop offset="1" stop-color="#285bc2"/></linearGradient>
+  <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#fff" stroke-opacity=".09"/></pattern>
+</defs>
+<rect width="800" height="420" fill="url(#bg)"/><rect width="800" height="420" fill="url(#grid)"/><circle cx="690" cy="86" r="140" fill="#fff" opacity=".1"/><circle cx="104" cy="350" r="170" fill="#06285d" opacity=".2"/>
+<g transform="translate(400 196)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><rect x="-58" y="-100" width="116" height="198" rx="20" fill="#062b78" opacity=".27" stroke-width="6"/><path d="M-28 68h56" stroke-width="7" opacity=".8"/><path d="M-15-42h30M0-57v30" stroke-width="8"/><path d="M-117-54c-22 18-22 54 0 72M117-54c22 18 22 54 0 72" stroke-width="9" opacity=".78"/><path d="M-149-84c-42 33-42 99 0 132M149-84c42 33 42 99 0 132" stroke-width="6" opacity=".45"/></g>
+<text x="400" y="374" text-anchor="middle" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="700" letter-spacing="4" opacity=".9">APNS · PUSH DELIVERY</text>
+</svg>

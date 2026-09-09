@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#087d66"/><stop offset="1" stop-color="#2474bd"/></linearGradient>
+  <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#fff" stroke-opacity=".1"/></pattern>
+</defs>
+<rect width="800" height="420" fill="url(#bg)"/><rect width="800" height="420" fill="url(#grid)"/><circle cx="692" cy="86" r="145" fill="#fff" opacity=".1"/><circle cx="98" cy="344" r="165" fill="#043d42" opacity=".2"/>
+<g transform="translate(400 197)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="0" cy="-66" rx="92" ry="28" fill="#fff" opacity=".3" stroke-width="6"/><path d="M-92-66v129c0 16 41 29 92 29s92-13 92-29V-66" fill="#fff" opacity=".16" stroke-width="6"/><path d="M-92-2c0 16 41 29 92 29s92-13 92-29M-92 62c0 16 41 29 92 29s92-13 92-29" stroke-width="5" opacity=".78"/><path d="M-150 2h40m220 0h40" stroke-width="8" opacity=".8"/></g>
+<text x="400" y="374" text-anchor="middle" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="700" letter-spacing="4" opacity=".9">MYBATIS PLUS · ORM</text>
+</svg>

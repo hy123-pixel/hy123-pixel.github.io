@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#11734d"/><stop offset="1" stop-color="#5a9a39"/></linearGradient>
+  <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#fff" stroke-opacity=".1"/></pattern>
+</defs>
+<rect width="800" height="420" fill="url(#bg)"/><rect width="800" height="420" fill="url(#grid)"/><circle cx="104" cy="82" r="145" fill="#fff" opacity=".1"/><circle cx="700" cy="346" r="165" fill="#073a2c" opacity=".2"/>
+<g transform="translate(400 200)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M-83 65c-20-52 2-112 47-137 38-22 95-14 118 28 18 33 9 76-22 95-28 17-74 13-91-16-14-24-4-57 21-68 21-10 49-1 58 19" stroke-width="10" opacity=".9"/><path d="M-130 88h260" stroke-width="7" opacity=".55" stroke-dasharray="8 12"/><circle cx="55" cy="-55" r="13" fill="#fff" stroke="none"/></g>
+<text x="400" y="374" text-anchor="middle" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="700" letter-spacing="4" opacity=".9">SPRING BOOT · JAVA API</text>
+</svg>

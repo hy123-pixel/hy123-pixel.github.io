@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1267a8"/><stop offset="1" stop-color="#20a995"/></linearGradient>
+  <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#fff" stroke-opacity=".1"/></pattern>
+</defs>
+<rect width="800" height="420" fill="url(#bg)"/><rect width="800" height="420" fill="url(#grid)"/><circle cx="102" cy="80" r="145" fill="#fff" opacity=".1"/><circle cx="690" cy="345" r="165" fill="#043b4d" opacity=".17"/>
+<g transform="translate(400 200)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M-145 0h82m126 0h82M-63 0l25-25m-25 25 25 25M63 0l-25-25m25 25-25 25" stroke-width="8" opacity=".82"/><rect x="-38" y="-59" width="76" height="118" rx="12" fill="#fff" opacity=".25" stroke-width="5"/><path d="M-18-28h36M-18 0h36M-18 28h22" stroke-width="7"/><circle cx="-145" cy="0" r="15" fill="#fff" stroke="none" opacity=".9"/><circle cx="145" cy="0" r="15" fill="#fff" stroke="none" opacity=".9"/></g>
+<text x="400" y="374" text-anchor="middle" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="700" letter-spacing="4" opacity=".9">REST · API CONTRACTS</text>
+</svg>

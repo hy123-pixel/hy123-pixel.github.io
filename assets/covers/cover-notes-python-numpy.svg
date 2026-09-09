@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b5ca8"/><stop offset="1" stop-color="#22b573"/></linearGradient>
+  <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#fff" stroke-opacity=".1"/></pattern>
+  <radialGradient id="glow"><stop stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="800" height="420" fill="url(#bg)"/><rect width="800" height="420" fill="url(#grid)"/><circle cx="118" cy="85" r="170" fill="url(#glow)"/><circle cx="690" cy="350" r="130" fill="#071d4d" opacity=".14"/>
+<g transform="translate(400 205)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M-118-94h-48v188h48M118-94h48v188h-48" stroke-width="12" opacity=".9"/><rect x="-72" y="-55" width="42" height="42" rx="7" fill="#fff" opacity=".85" stroke="none"/><rect x="-21" y="-55" width="42" height="42" rx="7" fill="#fff" opacity=".62" stroke="none"/><rect x="30" y="-55" width="42" height="42" rx="7" fill="#fff" opacity=".42" stroke="none"/><rect x="-72" y="-4" width="42" height="42" rx="7" fill="#fff" opacity=".58" stroke="none"/><rect x="-21" y="-4" width="42" height="42" rx="7" fill="#fff" opacity=".88" stroke="none"/><rect x="30" y="-4" width="42" height="42" rx="7" fill="#fff" opacity=".7" stroke="none"/><path d="M-72 58h144" stroke-width="7" opacity=".7"/></g>
+<text x="400" y="374" text-anchor="middle" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="700" letter-spacing="4" opacity=".9">NUMPY · DATA PIPELINES</text>
+</svg>
