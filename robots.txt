@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /edit/
-Sitemap: https://bytewize.cc/sitemap.xml
+Sitemap: https://blog.bytewize.cc/sitemap.xml
